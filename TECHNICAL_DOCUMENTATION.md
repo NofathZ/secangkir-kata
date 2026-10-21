@@ -10,6 +10,8 @@ This document is the technical reference for the Contextual Reading Library. It 
 
 It assumes the locked decisions in `PLAN.md` Section 5 (Next.js + Postgres + Prisma, bilingual, build-time AI-assist, Vercel hosting).
 
+> **Implementation status (Phase 1):** the foundation is scaffolded and runs on `mock/` data through `lib/data`; there is no database connection yet. This document describes the target architecture — see `docs/PROGRESS.md` for what exists today and what is next.
+
 ## 2. System Context
 
 Actors and external systems:
@@ -117,6 +119,7 @@ words-when/
 │   ├── validation/             # zod schemas (API + content)
 │   └── config/                 # ranking weights, limits
 ├── messages/                   # next-intl catalogs (en.json, id.json)
+├── mock/                       # Phase 1 mock data (topics, readings) served via lib/data
 ├── prisma/
 │   ├── schema.prisma
 │   └── migrations/
@@ -131,7 +134,7 @@ words-when/
 │   └── seed.ts
 ├── public/                     # static assets (covers, future audio)
 ├── tests/{unit,integration,e2e}/
-├── middleware.ts               # locale detection/redirect
+├── proxy.ts                    # locale detection/redirect (Next 16 middleware)
 └── ...
 ```
 
@@ -211,7 +214,7 @@ graph TB
 
 ## 9. Internationalization (i18n) Architecture
 
-- **Locale routing**: `/[locale]/...` with `middleware.ts` handling detection and redirect. Supported: `en`, `id`.
+- **Locale routing**: `/[locale]/...` with `proxy.ts` handling detection and redirect. Supported: `en`, `id`.
 - **UI strings**: message catalogs in `messages/en.json` and `messages/id.json` via next-intl.
 - **Content**: localized rows in `*Translation` tables; both locales resolve the same underlying entity, so switching preserves context.
 - **Fallback**: missing translation renders the available locale with a "not yet translated" notice and is excluded from that locale's search results.

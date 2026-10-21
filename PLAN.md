@@ -324,7 +324,7 @@ Errors: consistent shape `{ error: { code, message } }`; standard HTTP codes; se
 
 ## 15. Frontend Page Structure & i18n
 
-- App Router with `[locale]` segment; middleware handles locale detection and redirect.
+- App Router with `[locale]` segment; a proxy layer handles locale detection and redirect.
 - i18n library: `next-intl` (recommended) for messages, or built-in dictionaries. Locale in route + cookie.
 - Components: `SearchBar`, `ResultCard`, `ReadingBody`, `TopicChip`, `TopicGrid`, `LocaleSwitcher`, `DisclaimerBanner`, `EmptyState`, `BookAttribution`, `BookmarkButton` (Phase 3), `NoteEditor` (Phase 3).
 - Rendering: reading/topic pages SSG/ISR; search results dynamic (client fetch to `/api/search` with debounce).

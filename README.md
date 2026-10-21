@@ -4,7 +4,7 @@ A contextual reading library. Some words find us at the right time.
 
 Help people discover meaningful passages, ideas, and reflections from books based on what they are going through — heartbreak, grief, career setbacks, difficult family relationships, loneliness, self-improvement, and more.
 
-> Status: **planning / pre-scaffold.** The application is not built yet. See the docs below for the plan and architecture.
+> Status: **Phase 1 (foundation) scaffolded.** Browsable UI running on mock data — no database yet. See [`docs/PROGRESS.md`](./docs/PROGRESS.md) for what's next, [`PLAN.md`](./PLAN.md) for scope, and [`TECHNICAL_DOCUMENTATION.md`](./TECHNICAL_DOCUMENTATION.md) for architecture.
 
 ## Documentation
 
@@ -26,9 +26,22 @@ Next.js (App Router) + TypeScript · PostgreSQL + Prisma · Postgres FTS + pg_tr
 
 ## Getting started
 
-> Not available yet — the project will be scaffolded in Phase 1. Setup, scripts, and environment variables will be documented here once the app exists.
+Requires Node 20.9+ (CI uses Node 24).
 
-Planned environment variables are listed in [`.env.example`](./.env.example).
+```bash
+npm install
+npm run dev      # http://localhost:3000 → redirects to /en
+```
+
+Content and search currently run on `mock/` data through `lib/data`; there is no database connection yet.  Environment variable names are listed in [`.env.example`](./.env.example) (a local `.env` is only needed for Prisma).
+
+| Task | Command |
+| --- | --- |
+| Dev server | `npm run dev` |
+| Build | `npm run build` |
+| Lint | `npm run lint` |
+| Typecheck | `npm run typecheck` |
+| Tests | `npm run test` |
 
 ## Repository layout
 

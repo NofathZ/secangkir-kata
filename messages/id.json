@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "words-when",
+    "description": "Temukan bacaan yang tepat untuk apa yang sedang kamu jalani."
+  },
+  "common": {
+    "siteName": "words-when",
+    "tagline": "Sebagian kata menemukan kita di waktu yang tepat."
+  },
+  "nav": {
+    "home": "Beranda",
+    "topics": "Topik",
+    "about": "Tentang"
+  },
+  "home": {
+    "heading": "Sebagian kata menemukan kita di waktu yang tepat.",
+    "subheading": "Ceritakan apa yang sedang kamu jalani, dan temukan bacaan yang menyapamu di sana.",
+    "searchPlaceholder": "mis. aku baru putus dan belum bisa move on",
+    "searchButton": "Cari bacaan",
+    "featuredHeading": "Jelajahi lewat perasaanmu",
+    "seeAllTopics": "Lihat semua topik"
+  },
+  "search": {
+    "heading": "Bacaan untukmu",
+    "placeholder": "Ceritakan apa yang sedang kamu jalani",
+    "button": "Cari",
+    "queryLabel": "Kamu mencari",
+    "resultsCount": "{count, plural, =0 {Belum ada bacaan} other {# bacaan}}",
+    "emptyTitle": "Belum ada yang cocok",
+    "emptyBody": "Coba ceritakan situasinya dengan cara lain, atau jelajahi topik.",
+    "browseTopics": "Jelajahi topik"
+  },
+  "topics": {
+    "heading": "Topik",
+    "subheading": "Jelajahi bacaan berdasarkan situasi, emosi, dan tema.",
+    "readingsCount": "{count, plural, other {# bacaan}}",
+    "types": {
+      "situation": "Berdasarkan situasi",
+      "emotion": "Berdasarkan perasaan",
+      "theme": "Berdasarkan tema",
+      "life_stage": "Berdasarkan fase hidup"
+    }
+  },
+  "reading": {
+    "whyRelevant": "Kenapa ini mungkin membantu",
+    "reflectionHeading": "Renungan",
+    "source": "Sumber",
+    "obtainBook": "Cari bukunya",
+    "topicsLabel": "Topik",
+    "rights": {
+      "public_domain": "Domain publik",
+      "licensed": "Berlisensi",
+      "fair_use_excerpt": "Kutipan",
+      "original_interpretation": "Refleksi orisinal"
+    }
+  },
+  "disclaimer": {
+    "short": "Ini bacaan untuk merenung, bukan nasihat medis.",
+    "crisis": "Jika kamu dalam krisis, tolong hubungi orang yang kamu percaya atau layanan bantuan setempat.",
+    "linkLabel": "Bantuan & disclaimer"
+  },
+  "disclaimerPage": {
+    "title": "Bantuan & disclaimer",
+    "intro": "words-when adalah tempat menemukan bacaan yang menyapamu di kondisimu sekarang. Ini bukan terapi, diagnosis, atau pengganti perawatan profesional.",
+    "notTherapy": "Jika kamu sedang berjuang dengan kesehatan mentalmu, tolong hubungi profesional yang kompeten. Bacaan bisa menemanimu, tapi tidak bisa mengobatimu.",
+    "crisisHeading": "Jika kamu dalam krisis",
+    "crisisBody": "Tolong hubungi layanan darurat setempat atau saluran bantuan krisis di daerahmu, atau sapa orang yang kamu percaya. Kamu tidak harus menanggung ini sendirian."
+  },
+  "localeSwitcher": {
+    "label": "Bahasa"
+  },
+  "notFound": {
+    "title": "Halaman tidak ditemukan",
+    "body": "Halaman yang kamu cari tidak ada.",
+    "backHome": "Kembali ke beranda"
+  },
+  "footer": {
+    "tagline": "Sebagian kata menemukan kita di waktu yang tepat."
+  }
+}

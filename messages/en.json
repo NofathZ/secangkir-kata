@@ -1,0 +1,80 @@
+{
+  "metadata": {
+    "title": "words-when",
+    "description": "Find the right reading for what you are going through."
+  },
+  "common": {
+    "siteName": "words-when",
+    "tagline": "Some words find us at the right time."
+  },
+  "nav": {
+    "home": "Home",
+    "topics": "Topics",
+    "about": "About"
+  },
+  "home": {
+    "heading": "Some words find us at the right time.",
+    "subheading": "Describe what you're going through, and find a passage that meets you there.",
+    "searchPlaceholder": "e.g. I just broke up and can't move on",
+    "searchButton": "Find reading",
+    "featuredHeading": "Explore by how you feel",
+    "seeAllTopics": "See all topics"
+  },
+  "search": {
+    "heading": "Reading for you",
+    "placeholder": "Describe what you're going through",
+    "button": "Search",
+    "queryLabel": "You searched for",
+    "resultsCount": "{count, plural, =0 {No readings found} one {# reading} other {# readings}}",
+    "emptyTitle": "Nothing matched yet",
+    "emptyBody": "Try describing the situation in a different way, or explore topics instead.",
+    "browseTopics": "Browse topics"
+  },
+  "topics": {
+    "heading": "Topics",
+    "subheading": "Explore readings by situation, emotion, and theme.",
+    "readingsCount": "{count, plural, one {# reading} other {# readings}}",
+    "types": {
+      "situation": "By situation",
+      "emotion": "By feeling",
+      "theme": "By theme",
+      "life_stage": "By life stage"
+    }
+  },
+  "reading": {
+    "whyRelevant": "Why this may help",
+    "reflectionHeading": "Reflection",
+    "source": "Source",
+    "obtainBook": "Find the book",
+    "topicsLabel": "Topics",
+    "rights": {
+      "public_domain": "Public domain",
+      "licensed": "Licensed",
+      "fair_use_excerpt": "Excerpt",
+      "original_interpretation": "Original reflection"
+    }
+  },
+  "disclaimer": {
+    "short": "This is reading for reflection, not medical advice.",
+    "crisis": "If you are in crisis, please reach out to someone you trust or a local support line.",
+    "linkLabel": "Support & disclaimer"
+  },
+  "disclaimerPage": {
+    "title": "Support & disclaimer",
+    "intro": "words-when is a place to find reading that meets you where you are. It is not therapy, diagnosis, or a substitute for professional care.",
+    "notTherapy": "If you are struggling with your mental health, please reach out to a qualified professional. Reading can hold you, but it cannot treat you.",
+    "crisisHeading": "If you are in crisis",
+    "crisisBody": "Please contact a local emergency service or a crisis line in your area, or reach out to someone you trust. You do not have to carry this alone."
+  },
+  "localeSwitcher": {
+    "label": "Language"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The page you're looking for doesn't exist.",
+    "backHome": "Back home"
+  },
+  "footer": {
+    "tagline": "Some words find us at the right time."
+  }
+}

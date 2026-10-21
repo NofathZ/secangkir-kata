@@ -4,7 +4,7 @@ Guidance for anyone — human or AI agent — working in this repository. Read [
 
 ## Project state
 
-The app is **not scaffolded yet** (pre-Phase 1). Until `package.json` exists, most commands below are targets, not runnable. Keep planning docs in sync when decisions change.
+Phase 1 (foundation) is scaffolded: Next.js App Router + TypeScript + Tailwind 4, next-intl (`en`/`id`), a Prisma 6 schema skeleton, Vitest, and CI. Content is currently served from `mock/` through `lib/data` — **there is no database connection yet**. See `docs/PROGRESS.md` for what's next.
 
 ## Stack
 
@@ -17,7 +17,7 @@ The app is **not scaffolded yet** (pre-Phase 1). Until `package.json` exists, mo
 
 ## Commands
 
-Run these from the repository root once the app is scaffolded. Prefer `workdir` over `cd`.
+Run these from the repository root. Prefer `workdir` over `cd`.
 
 | Task | Command |
 | --- | --- |
@@ -25,16 +25,16 @@ Run these from the repository root once the app is scaffolded. Prefer `workdir` 
 | Build | `npm run build` |
 | Lint | `npm run lint` |
 | Typecheck | `npm run typecheck` |
-| Unit/integration tests | `npm run test` |
-| E2E tests | `npm run test:e2e` |
-| Prisma migrate (dev) | `npx prisma migrate dev` |
-| Prisma migrate (deploy) | `npx prisma migrate deploy` |
-| Generate Prisma client | `npx prisma generate` |
-| Seed content | `npm run seed` |
-| Validate content | `npm run validate:content` |
-| Generate AI drafts | `npm run drafts:generate` |
+| Tests | `npm run test` |
+| Tests (watch) | `npm run test:watch` |
+| Prisma validate | `npx prisma validate` |
+| Prisma migrate (dev) | `npm run prisma:migrate` |
+| Prisma migrate (deploy) | `npm run prisma:deploy` |
+| Generate Prisma client | `npm run prisma:generate` |
 
-CI must pass lint, typecheck, unit, integration, and content validation before deploy.
+Planned (Phase 2, not yet implemented): `npm run seed`, `npm run validate:content`, `npm run drafts:generate`.
+
+CI must pass lint, typecheck, test, and build before deploy.
 
 ## Conventions
 
