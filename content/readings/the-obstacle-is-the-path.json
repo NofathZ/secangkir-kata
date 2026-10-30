@@ -1,0 +1,25 @@
+{
+  "slug": "the-obstacle-is-the-path",
+  "bookSlug": "meditations",
+  "type": "summary",
+  "rightsStatus": "public_domain",
+  "relevanceWeight": 80,
+  "topicKeys": [
+    "career-setback",
+    "growth-motivation"
+  ],
+  "translations": {
+    "en": {
+      "title": "The obstacle is the path",
+      "summary": "The Stoics treated every setback as material to work with rather than a wall to stop at.",
+      "reflection": "A failed project or a lost job looks like an ending. But it can also be the first honest feedback you have had in years — the moment the path finally tells you where it is not.",
+      "whyRelevant": "If work has knocked you down, this is about turning the setback into information instead of a verdict."
+    },
+    "id": {
+      "title": "Hambatan itu jalan itu sendiri",
+      "summary": "Kaum Stoa memandang setiap kemunduran sebagai bahan untuk diolah, bukan tembok untuk berhenti.",
+      "reflection": "Proyek yang gagal atau pekerjaan yang hilang tampak seperti akhir. Tapi ia bisa juga jadi umpan balik jujur pertamamu setelah sekian lama — momen saat jalan itu akhirnya memberi tahu di mana ia bukan.",
+      "whyRelevant": "Kalau pekerjaan menjatuhkanmu, ini tentang mengubah kemunduran jadi informasi, bukan vonis."
+    }
+  }
+}

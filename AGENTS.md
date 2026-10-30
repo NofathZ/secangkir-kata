@@ -4,16 +4,16 @@ Guidance for anyone — human or AI agent — working in this repository. Read [
 
 ## Project state
 
-Phase 1 (foundation) is scaffolded: Next.js App Router + TypeScript + Tailwind 4, next-intl (`en`/`id`), a Prisma 6 schema skeleton, Vitest, and CI. Content is currently served from `mock/` through `lib/data` — **there is no database connection yet**. See `docs/PROGRESS.md` for what's next.
+Phase 1 (foundation) is scaffolded: Next.js App Router + TypeScript + Tailwind 4, next-intl (`en`/`id`), Vitest, and CI. Content is JSON in `content/`, validated with Zod and read through `lib/data` — **there is no database**. See `docs/PROGRESS.md` for what's next.
 
 ## Stack
 
 - Next.js (App Router) + TypeScript (strict)
-- PostgreSQL + Prisma
-- Search: Postgres FTS + pg_trgm + intent→topic mapping (no runtime AI)
+- Content: JSON files in `content/` (no database)
+- Search: in-memory keyword match + intent→topic mapping (no runtime AI)
 - Tailwind CSS · next-intl (locales: `en`, `id`)
 - Tests: Vitest (unit/integration), Playwright (E2E)
-- Hosting: Vercel + managed Postgres
+- Hosting: Vercel
 
 ## Commands
 
@@ -27,12 +27,9 @@ Run these from the repository root. Prefer `workdir` over `cd`.
 | Typecheck | `npm run typecheck` |
 | Tests | `npm run test` |
 | Tests (watch) | `npm run test:watch` |
-| Prisma validate | `npx prisma validate` |
-| Prisma migrate (dev) | `npm run prisma:migrate` |
-| Prisma migrate (deploy) | `npm run prisma:deploy` |
-| Generate Prisma client | `npm run prisma:generate` |
+| Validate content | `npm run validate:content` |
 
-Planned (Phase 2, not yet implemented): `npm run seed`, `npm run validate:content`, `npm run drafts:generate`.
+Planned (Phase 2, not yet implemented): `npm run drafts:generate`.
 
 CI must pass lint, typecheck, test, and build before deploy.
 
@@ -52,8 +49,7 @@ CI must pass lint, typecheck, test, and build before deploy.
 
 - Pages: `app/[locale]/...` · API: `app/api/...`
 - Shared components: `components/`
-- DB access: `lib/db/` · Search logic: `lib/search/` · Validation: `lib/validation/`
-- Prisma schema + migrations: `prisma/`
+- Data access: `lib/data/` · Search logic: `lib/search/` · Validation: `lib/validation/`
 - Content: `content/` · Pipeline scripts: `scripts/`
 - Tests: `tests/{unit,integration,e2e}/`
 
@@ -62,7 +58,7 @@ CI must pass lint, typecheck, test, and build before deploy.
 1. Check `PLAN.md` / `TECHNICAL_DOCUMENTATION.md` for the relevant requirement or decision.
 2. Implement with tests; keep both locales working.
 3. Run lint, typecheck, and tests before considering work done.
-4. Content changes are data: add to `content/`, validate, seed — do not hardcode content in components.
+4. Content changes are data: add to `content/`, run `npm run validate:content` — do not hardcode content in components.
 
 ## Boundaries
 

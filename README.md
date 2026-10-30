@@ -4,7 +4,7 @@ A contextual reading library. Some words find us at the right time.
 
 Help people discover meaningful passages, ideas, and reflections from books based on what they are going through — heartbreak, grief, career setbacks, difficult family relationships, loneliness, self-improvement, and more.
 
-> Status: **Phase 1 (foundation) scaffolded.** Browsable UI running on mock data — no database yet. See [`docs/PROGRESS.md`](./docs/PROGRESS.md) for what's next, [`PLAN.md`](./PLAN.md) for scope, and [`TECHNICAL_DOCUMENTATION.md`](./TECHNICAL_DOCUMENTATION.md) for architecture.
+> Status: **Phase 1 (foundation) scaffolded.** Browsable UI running on JSON content in `content/` — no database. See [`docs/PROGRESS.md`](./docs/PROGRESS.md) for what's next, [`PLAN.md`](./PLAN.md) for scope, and [`TECHNICAL_DOCUMENTATION.md`](./TECHNICAL_DOCUMENTATION.md) for architecture.
 
 ## Documentation
 
@@ -22,7 +22,7 @@ Help people discover meaningful passages, ideas, and reflections from books base
 
 ## Planned stack
 
-Next.js (App Router) + TypeScript · PostgreSQL + Prisma · Postgres FTS + pg_trgm search · Tailwind CSS · next-intl (EN + ID) · Vercel.
+Next.js (App Router) + TypeScript · JSON content files (Zod-validated) · in-memory keyword search · Tailwind CSS · next-intl (EN + ID) · Vercel.
 
 ## Getting started
 
@@ -33,7 +33,7 @@ npm install
 npm run dev      # http://localhost:3000 → redirects to /en
 ```
 
-Content and search currently run on `mock/` data through `lib/data`; there is no database connection yet.  Environment variable names are listed in [`.env.example`](./.env.example) (a local `.env` is only needed for Prisma).
+Content lives in `content/` as JSON and is validated when loaded through `lib/data`; there is no database. Environment variable names are listed in [`.env.example`](./.env.example).
 
 | Task | Command |
 | --- | --- |
@@ -42,6 +42,7 @@ Content and search currently run on `mock/` data through `lib/data`; there is no
 | Lint | `npm run lint` |
 | Typecheck | `npm run typecheck` |
 | Tests | `npm run test` |
+| Validate content | `npm run validate:content` |
 
 ## Repository layout
 

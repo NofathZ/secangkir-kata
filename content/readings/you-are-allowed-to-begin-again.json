@@ -1,0 +1,26 @@
+{
+  "slug": "you-are-allowed-to-begin-again",
+  "bookSlug": "letters-from-a-stoic",
+  "type": "interpretation",
+  "rightsStatus": "original_interpretation",
+  "relevanceWeight": 85,
+  "topicKeys": [
+    "letting-go",
+    "growth-motivation",
+    "self-acceptance"
+  ],
+  "translations": {
+    "en": {
+      "title": "You are allowed to begin again",
+      "summary": "Seneca's letters keep returning to the idea that it is never too late to start over, and that shame is a poor reason to stay still.",
+      "reflection": "Starting over feels like admitting you failed. But every honest beginning is a small act of self-respect — a decision that the story is not finished, and that you still get to write it.",
+      "whyRelevant": "If you feel like you have lost your place, this is permission to begin again without carrying the whole past as evidence against you."
+    },
+    "id": {
+      "title": "Kamu boleh memulai lagi",
+      "summary": "Surat-surat Seneca terus kembali pada gagasan bahwa tak pernah terlambat untuk memulai ulang, dan rasa malu bukan alasan yang baik untuk diam di tempat.",
+      "reflection": "Memulai ulang terasa seperti mengakui kegagalan. Tapi setiap awal yang jujur adalah bentuk kecil penghargaan pada diri sendiri — keputusan bahwa cerita ini belum selesai, dan kau masih boleh menulisnya.",
+      "whyRelevant": "Kalau kamu merasa kehilangan pijakan, ini izin untuk memulai lagi tanpa membawa seluruh masa lalu sebagai bukti yang memberatkan."
+    }
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "slug": "meditations",
+    "title": "Meditations",
+    "author": "Marcus Aurelius",
+    "originalLanguage": "grc",
+    "firstPublishedYear": 180,
+    "obtainUrl": "https://www.gutenberg.org/ebooks/2680"
+  },
+  {
+    "slug": "the-prophet",
+    "title": "The Prophet",
+    "author": "Kahlil Gibran",
+    "originalLanguage": "en",
+    "firstPublishedYear": 1923,
+    "obtainUrl": "https://www.gutenberg.org/ebooks/58585"
+  },
+  {
+    "slug": "letters-from-a-stoic",
+    "title": "Letters from a Stoic",
+    "author": "Seneca",
+    "originalLanguage": "la",
+    "firstPublishedYear": 65,
+    "obtainUrl": "https://www.gutenberg.org/ebooks/56075"
+  },
+  {
+    "slug": "essays",
+    "title": "Essays",
+    "author": "Michel de Montaigne",
+    "originalLanguage": "fr",
+    "firstPublishedYear": 1580,
+    "obtainUrl": "https://www.gutenberg.org/ebooks/3601"
+  }
+]

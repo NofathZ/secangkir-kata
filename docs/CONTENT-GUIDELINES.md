@@ -59,12 +59,12 @@ Rules:
 
 ## 7. Authoring workflow
 
-1. Add `content/books/<slug>/book.yaml`.
+1. Add the book to `content/books.json`.
 2. Draft readings via `npm run drafts:generate` (LLM output → `content/drafts/`).
 3. **Human review is mandatory.** Edit for tone, accuracy, topics, rights tier, and excerpt length. Never publish an unreviewed draft.
-4. Move approved files to `content/published/`.
+4. Move approved files to `content/readings/<slug>.json` (one file per reading, both locales).
 5. Run `npm run validate:content`; fix any errors.
-6. Run `npm run seed`.
+6. Commit; the build re-validates and publishes.
 
 ## 8. Provenance & review
 

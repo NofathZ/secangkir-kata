@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { readings } from "@/mock/readings";
-import { topics } from "@/mock/topics";
+import { loadContent } from "@/lib/data/load";
 import { searchReadings } from "@/lib/search";
 import { normalizeText, tokenize } from "@/lib/search/normalize";
+
+const { readings, topics } = loadContent();
 
 const hasTopic = (results: ReturnType<typeof searchReadings>, key: string) =>
   results.some((result) => result.reading.topicKeys.includes(key));
