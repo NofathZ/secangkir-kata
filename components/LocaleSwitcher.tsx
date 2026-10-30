@@ -12,24 +12,28 @@ export function LocaleSwitcher() {
   const t = useTranslations("localeSwitcher");
 
   return (
-    <nav aria-label={t("label")} className="flex items-center gap-1 text-xs">
-      {locales.map((locale, index) => (
-        <span key={locale} className="flex items-center gap-1">
-          {index > 0 ? <span className="text-zinc-300">/</span> : null}
+    <nav
+      aria-label={t("label")}
+      className="flex overflow-hidden rounded-full border border-edge text-sm"
+    >
+      {locales.map((locale) => {
+        const active = locale === activeLocale;
+        return (
           <Link
+            key={locale}
             href={pathname}
             locale={locale}
-            aria-current={locale === activeLocale ? "true" : undefined}
-            className={
-              locale === activeLocale
-                ? "font-medium text-zinc-900"
-                : "text-zinc-500 transition-colors hover:text-zinc-900"
-            }
+            aria-current={active ? "true" : undefined}
+            className={`inline-flex min-h-10 min-w-11 items-center justify-center ${
+              active
+                ? "bg-accent font-semibold text-white"
+                : "text-ink transition-colors hover:bg-chip"
+            }`}
           >
             {labels[locale]}
           </Link>
-        </span>
-      ))}
+        );
+      })}
     </nav>
   );
 }

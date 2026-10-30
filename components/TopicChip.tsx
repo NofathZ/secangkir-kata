@@ -12,7 +12,7 @@ export function TopicChip({
   return (
     <Link
       href={`/topics/${topic.key}`}
-      className="rounded-full bg-zinc-100 px-3 py-1 text-xs text-zinc-700 transition-colors hover:bg-zinc-200"
+      className="inline-flex min-h-9 items-center rounded-full bg-chip px-3.5 text-sm text-chip-ink transition-colors hover:bg-chip-hover"
     >
       {topic.translations[locale].label}
     </Link>

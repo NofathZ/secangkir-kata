@@ -1,26 +1,38 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-ground: #eef2ee;
+  --color-surface: #f8faf7;
+  --color-band: #e1eae4;
+  --color-line: #d5ddd7;
+  --color-edge: #b9c7bf;
+  --color-card-edge: #c8d4cc;
+  --color-ink: #1e2b29;
+  --color-muted: #51615e;
+  --color-accent: #2c5e58;
+  --color-accent-strong: #1e4742;
+  --color-chip: #dce7e1;
+  --color-chip-hover: #cddcd4;
+  --color-chip-ink: #234b46;
+  --color-warm: #f3e7d3;
+  --color-warm-ink: #4f3410;
+  --color-caution: #8a5a17;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-instrument), system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-ground);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
 }

@@ -1,25 +1,33 @@
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 
+const footerLink =
+  "inline-flex min-h-11 items-center px-3 transition-colors hover:text-accent";
+
 export async function SiteFooter() {
-  const [t, disclaimer] = await Promise.all([
+  const [t, nav, common] = await Promise.all([
     getTranslations("footer"),
-    getTranslations("disclaimer"),
+    getTranslations("nav"),
+    getTranslations("common"),
   ]);
 
   return (
-    <footer className="mt-auto border-t border-zinc-200/70">
-      <div className="mx-auto w-full max-w-3xl px-6 py-8 text-sm text-zinc-500">
-        <p>{t("tagline")}</p>
-        <p className="mt-3">
-          {disclaimer("short")}{" "}
-          <Link
-            href="/disclaimer"
-            className="underline underline-offset-4 transition-colors hover:text-zinc-700"
-          >
-            {disclaimer("linkLabel")}
+    <footer className="mt-auto border-t border-line">
+      <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[15px] text-muted sm:px-10">
+        <span className="font-serif text-xl italic text-ink">
+          {common("siteName")}
+        </span>
+        <nav aria-label={t("label")} className="flex flex-wrap">
+          <Link href="/about" className={footerLink}>
+            {nav("about")}
           </Link>
-        </p>
+          <Link href="/about#privacy" className={footerLink}>
+            {t("privacy")}
+          </Link>
+          <Link href="/about#disclaimer" className={footerLink}>
+            {t("disclaimer")}
+          </Link>
+        </nav>
       </div>
     </footer>
   );

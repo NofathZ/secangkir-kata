@@ -1,5 +1,6 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { Link } from "@/i18n/navigation";
+import { TopicCard } from "@/components/TopicCard";
+import { contentConfig } from "@/lib/config/content";
 import { getReadings, getTopics } from "@/lib/data";
 import type { Locale } from "@/lib/domain/locale";
 import type { TopicType } from "@/lib/domain/types";
@@ -32,34 +33,45 @@ export default async function TopicsPage({
     .filter((group) => group.topics.length > 0);
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
-      <h1 className="text-2xl font-semibold tracking-tight text-zinc-900">
+    <main
+      id="main"
+      className="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-20 pt-12 sm:px-10 sm:pt-16"
+    >
+      <h1 className="font-serif text-[38px] font-normal leading-[1.15] sm:text-5xl">
         {t("heading")}
       </h1>
-      <p className="mt-2 text-zinc-600">{t("subheading")}</p>
+      <p className="mt-3.5 max-w-[560px] text-lg text-muted sm:text-xl">
+        {t("subheading")}
+      </p>
 
-      <div className="mt-12 space-y-12">
+      <div className="mt-14 space-y-12">
         {groups.map((group) => (
-          <section key={group.type}>
-            <h2 className="text-sm font-medium uppercase tracking-wide text-zinc-500">
+          <section key={group.type} aria-labelledby={`type-${group.type}`}>
+            <h2
+              id={`type-${group.type}`}
+              className="mb-5 text-sm font-semibold uppercase tracking-[0.08em] text-muted"
+            >
               {t(`types.${group.type}`)}
             </h2>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {group.topics.map((topic) => (
-                <li key={topic.key}>
-                  <Link
-                    href={`/topics/${topic.key}`}
-                    className="block rounded-xl border border-zinc-200 p-4 transition-colors hover:border-zinc-300"
-                  >
-                    <span className="font-medium text-zinc-900">
-                      {topic.translations[locale].label}
-                    </span>
-                    <span className="mt-1 block text-sm text-zinc-500">
-                      {t("readingsCount", { count: counts.get(topic.key) ?? 0 })}
-                    </span>
-                  </Link>
-                </li>
-              ))}
+            <ul className="grid list-none grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 p-0">
+              {group.topics.map((topic) => {
+                const count = counts.get(topic.key) ?? 0;
+                const growing = count < contentConfig.minReadingsPerTopic;
+                return (
+                  <li key={topic.key}>
+                    <TopicCard
+                      topic={topic}
+                      locale={locale}
+                      status={
+                        growing
+                          ? t("stillGrowing", { count })
+                          : t("readingsCount", { count })
+                      }
+                      statusTone={growing ? "growing" : "ok"}
+                    />
+                  </li>
+                );
+              })}
             </ul>
           </section>
         ))}

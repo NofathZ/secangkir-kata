@@ -8,9 +8,9 @@
 
 This document is the technical reference for the Contextual Reading Library. It covers system architecture, repository layout, data flow, search, i18n, the content pipeline, deployment, and cross-cutting concerns.
 
-It assumes the locked decisions in `PLAN.md` Section 5 (Next.js + Postgres + Prisma, bilingual, build-time AI-assist, Vercel hosting).
+It assumes the locked decisions in `PLAN.md` Section 5 (Next.js, JSON content files instead of a database, bilingual, build-time AI-assist, Vercel hosting).
 
-> **Implementation status (Phase 1):** the foundation is scaffolded and runs on `mock/` data through `lib/data`; there is no database connection yet. This document describes the target architecture — see `docs/PROGRESS.md` for what exists today and what is next.
+> **Implementation status (Phase 1):** the foundation is scaffolded and reads content from validated JSON files in `content/` through `lib/data`; there is no database. Sections about auth/user data describe Phase 3 targets — see `docs/PROGRESS.md` for what exists today and what is next.
 
 ## 2. System Context
 
@@ -19,7 +19,7 @@ Actors and external systems:
 - **Readers** (EN/ID) — browse, search, read, and (Phase 3) save readings.
 - **Author / Curator** — produces and reviews content locally.
 - **LLM API** — used **only at authoring time** to draft content; never at runtime.
-- **Platform** — Next.js app + managed Postgres + static/CDN assets.
+- **Platform** — Next.js app + JSON content bundled at build + static/CDN assets.
 
 ```mermaid
 graph LR
@@ -27,12 +27,12 @@ graph LR
   Author[Author/Curator] -->|local scripts| Pipeline[Content Pipeline]
   Pipeline -->|draft prompt| LLM[LLM API]
   LLM -->|drafts| Pipeline
-  Pipeline -->|reviewed content| DB[(PostgreSQL)]
-  App -->|Prisma| DB
+  Pipeline -->|reviewed JSON| Content[(content/*.json in repo)]
+  App -->|read at build| Content
   App -->|assets| CDN[Static/CDN Assets]
 ```
 
-Key property: **runtime never calls an LLM.** The app is deterministic and cheap; all AI work happens offline before seeding.
+Key property: **runtime never calls an LLM.** The app is deterministic and cheap; all AI work happens offline, before content is committed.
 
 ## 3. High-Level Architecture
 
@@ -49,44 +49,41 @@ graph TB
     API[Route Handlers /api/*]
   end
   subgraph Data
-    Prisma[Prisma Client]
-    PG[(PostgreSQL)]
+    Loader[lib/data loader + Zod validation]
+    Files[(content/*.json)]
   end
   subgraph BuildTime["Build-time (local/CI)"]
     Gen[generate-drafts.ts]
-    Val[validate-content.ts]
-    Seed[seed.ts]
+    Val[content validation]
   end
 
   Browser --> Next
   Next --> RSC
   Next --> API
-  RSC --> Prisma
-  API --> Prisma
-  Prisma --> PG
-  Seed --> Prisma
-  Gen --> Val --> Seed
+  RSC --> Loader
+  API --> Loader
+  Loader --> Files
+  Gen --> Val --> Files
 ```
 
 - **Presentation/read path**: Server Components render reading and topic pages; heavy pages are static/ISR.
 - **Search path**: client posts to `/api/search`; a search service runs layered matching and ranking.
 - **Write path (Phase 3)**: authenticated route handlers for bookmarks and notes.
-- **Content path**: offline pipeline → validated files → idempotent seed → Postgres.
+- **Content path**: offline pipeline → human review → validated JSON files in `content/`.
 
 ## 4. Technology Stack
 
 | Layer | Choice | Why |
 | --- | --- | --- |
 | Framework | Next.js (App Router) + TypeScript | SSR/ISR for SEO + fast reading pages; one codebase |
-| Styling | Tailwind CSS | fast, consistent, typography-friendly |
+| Styling | Tailwind CSS 4 with theme tokens in `app/globals.css`; fonts via `next/font` (Newsreader, Instrument Sans) | fast, consistent, typography-friendly |
 | i18n | next-intl (or built-in dictionaries) | locale routing + message catalogs |
-| ORM | Prisma | typed schema, migrations, relations |
-| Database | PostgreSQL (Neon or Supabase) | FTS + pg_trgm built in; pgvector upgrade path |
-| Search | Postgres FTS + pg_trgm + intent→topic mapping | keyword/tag-based, explainable, no runtime AI |
+| Data | JSON files in `content/`, loaded by `lib/data` | small curated corpus, no infra, git is the audit trail |
+| Search | In-memory keyword match + intent→topic mapping | keyword/tag-based, explainable, no runtime AI |
 | Validation | Zod | shared schemas for API + content |
-| Auth (Phase 3) | Auth.js (NextAuth) or Supabase Auth | see `PLAN.md` Section 21 |
+| Auth (Phase 3) | Auth.js (NextAuth) or similar | see `PLAN.md` Section 21 |
 | Testing | Vitest, Playwright | unit/integration + E2E |
-| Hosting | Vercel + managed Postgres | low-ops, preview deployments |
+| Hosting | Vercel | low-ops, preview deployments |
 | Observability | Vercel Analytics; Sentry optional | minimal, privacy-conscious |
 
 ## 5. Repository Layout
@@ -102,36 +99,29 @@ words-when/
 │       ├── readings/[slug]/page.tsx
 │       ├── library/page.tsx    # Phase 3
 │       ├── login/page.tsx      # Phase 3
-│       ├── about/page.tsx
-│       ├── privacy/page.tsx
-│       └── disclaimer/page.tsx
+│       ├── about/page.tsx      # includes #disclaimer and #privacy sections
+│       └── disclaimer/page.tsx # redirects to /about#disclaimer
 ├── app/api/                    # route handlers
 │   ├── search/route.ts
 │   ├── readings/route.ts
 │   ├── readings/[slug]/route.ts
 │   ├── topics/route.ts
 │   └── ...                     # Phase 3: bookmarks, notes, auth
-├── components/                 # SearchBar, ResultCard, ReadingBody, TopicChip, ...
+├── components/                 # SearchBar, ReadingCard, TopicCard, TopicChip, SiteHeader/Footer, LocaleSwitcher
 ├── lib/
-│   ├── db/                     # Prisma client singleton
-│   ├── search/                 # normalization, intent map, ranking, query builders
-│   ├── i18n/                   # locale config, helpers
-│   ├── validation/             # zod schemas (API + content)
+│   ├── data/                   # async accessors + JSON content loader
+│   ├── domain/                 # shared types, locales
+│   ├── search/                 # normalization, intent map, ranking
+│   ├── validation/             # zod schemas (content; API later)
 │   └── config/                 # ranking weights, limits
 ├── messages/                   # next-intl catalogs (en.json, id.json)
-├── mock/                       # Phase 1 mock data (topics, readings) served via lib/data
-├── prisma/
-│   ├── schema.prisma
-│   └── migrations/
 ├── content/
-│   ├── books/<slug>/book.yaml
-│   ├── readings/<slug>/{meta.yaml,en.md,id.md}
-│   ├── drafts/                 # pipeline output awaiting review
-│   └── published/              # reviewed, seedable
+│   ├── topics.json
+│   ├── books.json
+│   ├── readings/<slug>.json    # reviewed, published (EN + ID)
+│   └── drafts/                 # pipeline output awaiting review (not loaded)
 ├── scripts/
-│   ├── generate-drafts.ts
-│   ├── validate-content.ts
-│   └── seed.ts
+│   └── generate-drafts.ts      # planned
 ├── public/                     # static assets (covers, future audio)
 ├── tests/{unit,integration,e2e}/
 ├── proxy.ts                    # locale detection/redirect (Next 16 middleware)
@@ -142,11 +132,12 @@ words-when/
 
 Schema entities and relationships are defined in `PLAN.md` Section 10. Architecture notes:
 
-- **Canonical vs localized split**: `Reading`, `Book`, `Author`, `Topic` hold language-neutral data; `*Translation` tables hold localized text keyed by `locale`. Enables consistent discovery + locale switching.
-- **Prisma access**: a single `PrismaClient` singleton (`lib/db`) to avoid connection exhaustion in serverless.
-- **Connection pooling**: use the managed pooler (Neon pooled / Supabase pooler) with the DATABASE_URL for runtime and a direct URL for migrations.
-- **Full-text columns**: `ReadingTranslation` search vectors are maintained by SQL migrations (Prisma does not model `tsvector` natively) and queried via raw SQL from the search service.
-- **Indexes**: unique business keys (`Reading.slug`, `Topic.key`, `(readingId, locale)`), GIN on search vectors and pg_trgm columns, FK indexes on join tables.
+- **Canonical vs localized split**: language-neutral fields (slug, type, rights, topic keys) sit beside a `translations` object keyed by `locale`. Enables consistent discovery + locale switching.
+- **Loading**: `lib/data/load.ts` reads `content/` with `fs`, validates it with the Zod schemas in `lib/validation/content.ts` (schema, duplicates, book/topic references), and caches it in memory. Invalid content throws, so the build fails.
+- **Stable interface**: pages and search only use the async accessors in `lib/data/index.ts`, so the storage can change later without touching them.
+- **Relations** use slugs and keys (`bookSlug`, `topicKeys`) rather than ids.
+- **Scale limit**: fine for hundreds of readings. Revisit a database if content outgrows that or needs non-developer editing.
+- **Phase 3**: bookmarks and notes are per-user and need separate storage (localStorage or a small DB).
 
 ```mermaid
 erDiagram
@@ -169,22 +160,20 @@ Offline, deterministic, human-in-the-loop. Detailed workflow in `PLAN.md` Sectio
 
 ```mermaid
 graph LR
-  A[book.yaml + notes] --> B[generate-drafts.ts]
+  A[books.json + notes] --> B[generate-drafts.ts]
   B -->|prompt| C[LLM API]
   C -->|drafts| D[content/drafts/]
   D --> E[Human review/edit]
-  E --> F[content/published/]
-  F --> G[validate-content.ts]
-  G -->|valid| H[seed.ts]
-  H -->|idempotent upsert| I[(PostgreSQL)]
+  E --> F[content/readings/*.json]
+  F --> G[Zod validation: tests + build]
+  G -->|valid| H[Build + deploy]
   G -->|invalid| E
 ```
 
 Principles:
 - **Build-time only**: no runtime dependency on LLM.
-- **Schema-gated**: `validate-content.ts` enforces Zod schema, required locales, rights constraints, excerpt length caps.
-- **Idempotent**: `seed.ts` upserts by `slug`; safe to re-run.
-- **Provenance**: each seeded reading stores model, reviewer, timestamp.
+- **Schema-gated**: Zod validation enforces schema, required locales, and slug/topic/book references (`npm run validate:content`, also run on every build). Rights and excerpt-length caps are planned.
+- **Provenance**: each reading should record model, reviewer, timestamp (planned fields).
 - **Rights-enforced**: refuses content whose verbatim length conflicts with `rightsStatus`.
 
 ## 8. Search Architecture
@@ -194,29 +183,27 @@ Layered, explainable, tunable. Strategy in `PLAN.md` Section 13.
 ```mermaid
 graph TB
   Q[query + locale + filters] --> N[Normalize: case/diacritics/stopwords/length cap]
-  N --> FTS[Postgres FTS tsvector]
-  N --> TRGM[pg_trgm similarity]
+  N --> KW[Keyword match per locale]
   N --> MAP[Intent -> canonical topic keys]
-  FTS --> RANK[Ranking service]
-  TRGM --> RANK
+  KW --> RANK[Ranking service]
   MAP --> RANK
   RANK -->|score| OUT[Ranked results]
   OUT --> FB{any results?}
-  FB -->|no| Fallback[topic overlap -> trgm -> curated set]
+  FB -->|no| Fallback[topic overlap -> curated set]
   FB -->|yes| RESP[Response]
   Fallback --> RESP
 ```
 
 - **Module**: `lib/search/` exposes `search(query, opts): Result[]`.
-- **Ranking config**: weights live in `lib/config` (not hardcoded): `w_fts`, `w_trgm`, `w_topic`, `w_editorial`.
-- **Intent mapping**: per-locale synonym dictionary maps phrases to canonical topic keys (bridges free-text → tags without AI). Corpus is small, so in-app re-ranking is acceptable.
-- **Interface stability**: the search service signature stays the same when pgvector semantic search is added in Phase 4.
+- **Ranking config**: weights live in `lib/config` (not hardcoded): keyword, topic, and editorial weights.
+- **Intent mapping**: per-locale synonym dictionary maps phrases to canonical topic keys (bridges free-text → tags without AI). Corpus is small, so in-memory ranking is acceptable.
+- **Interface stability**: the search service signature stays the same when semantic search is added in Phase 4.
 
 ## 9. Internationalization (i18n) Architecture
 
 - **Locale routing**: `/[locale]/...` with `proxy.ts` handling detection and redirect. Supported: `en`, `id`.
 - **UI strings**: message catalogs in `messages/en.json` and `messages/id.json` via next-intl.
-- **Content**: localized rows in `*Translation` tables; both locales resolve the same underlying entity, so switching preserves context.
+- **Content**: each reading file holds both locales under `translations`; both resolve the same entity, so switching preserves context.
 - **Fallback**: missing translation renders the available locale with a "not yet translated" notice and is excluded from that locale's search results.
 - **SEO**: localized metadata, `hreflang` alternates, locale-aware sitemap.
 
@@ -233,7 +220,7 @@ Route handlers under `app/api/*`, JSON responses validated with Zod (contracts i
 
 - **App Router** with `[locale]` segment; Server Components by default.
 - **Rendering strategy**:
-  - Home/topics/reading detail → static or ISR (revalidate on seed/deploy).
+  - Home/topics/reading detail → static or ISR (rebuilt on deploy).
   - Search → dynamic, client fetch to `/api/search` with debounce.
   - Library/notes (Phase 3) → dynamic, session-aware.
 - **Component boundaries** (see `PLAN.md` Section 15): `SearchBar`, `ResultCard`, `ReadingBody`, `TopicChip`, `TopicGrid`, `LocaleSwitcher`, `DisclaimerBanner`, `EmptyState`, `BookAttribution`, `BookmarkButton`, `NoteEditor`.
@@ -242,7 +229,7 @@ Route handlers under `app/api/*`, JSON responses validated with Zod (contracts i
 
 ## 12. Authentication & Authorization (Phase 3)
 
-- **Provider**: per `PLAN.md` Section 21 (Auth.js magic link recommended; Supabase Auth if using Supabase).
+- **Provider**: per `PLAN.md` Section 21 (Auth.js magic link recommended).
 - **Session**: server-side session; user identified for bookmarks/notes routes.
 - **Authorization**: users may only read/write their own bookmarks and notes; notes are never public.
 - **Data lifecycle**: account deletion cascades to bookmarks/notes; privacy policy documents this.
@@ -252,13 +239,13 @@ Route handlers under `app/api/*`, JSON responses validated with Zod (contracts i
 ```mermaid
 graph LR
   Dev[Local dev] -->|push| GH[Git repo]
-  GH -->|PR| Prev[Vercel Preview + DB branch]
-  GH -->|merge main| Prod[Vercel Production + Prod DB]
+  GH -->|PR| Prev[Vercel Preview]
+  GH -->|merge main| Prod[Vercel Production]
 ```
 
 - **Environments**: Local → Preview (per PR) → Production.
-- **Database**: managed Postgres; preview uses a DB branch (Neon) or separate schema (Supabase). Migrations applied with `prisma migrate deploy` in CI/at deploy.
-- **Config/secrets**: environment variables via Vercel project settings; never committed. `.env.example` documents required keys (`DATABASE_URL`, `DIRECT_URL`, LLM key for local pipeline only, auth secrets).
+- **Data**: content ships with the build; each content change is a commit and a redeploy.
+- **Config/secrets**: environment variables via Vercel project settings; never committed. `.env.example` documents required keys (LLM key for local pipeline only, locale defaults, Phase 3 auth secrets).
 - **CI gates**: lint, typecheck, unit, integration, content validation. Deploy blocked on red.
 
 ## 14. Cross-Cutting Concerns
@@ -267,7 +254,7 @@ graph LR
 - Zod validation at every boundary (API, content, env).
 - Rate limiting on `/api/search` and auth routes.
 - Standard security headers; no secrets in client bundle.
-- Parameterized queries only; FTS queries built safely.
+- Content is validated at build; user input (search queries) is normalized and length-capped.
 
 ### Performance
 - SSR/ISR + CDN caching; image optimization for covers.
@@ -280,18 +267,18 @@ graph LR
 
 ### Privacy
 - Minimal PII; no third-party tracking beyond analytics.
-- Private notes encrypted at rest by the DB provider; deletable with account.
+- Phase 3: private notes stay user-scoped and deletable (storage decided then).
 
 ### Maintainability
 - Single repo, typed end-to-end, shared Zod schemas between API and content pipeline.
 - Ranking weights and limits centralized in config.
-- Content changes are data, not code — no redeploy needed for content-only updates (seed + revalidate).
+- Content changes are data, not code — content-only updates are a commit plus redeploy.
 
 ## 15. Testing Architecture
 
 - **Unit (Vitest)**: search normalization/ranking, intent mapping, locale fallback, Zod schemas.
-- **Integration**: route handlers and Prisma against an ephemeral test Postgres; seed idempotency.
-- **Content QA**: `validate-content.ts` in CI.
+- **Integration**: route handlers against the real `content/` files.
+- **Content QA**: content validation tests in CI (`npm run validate:content`).
 - **E2E (Playwright)**: home → search → detail; topic browse; locale switch; (Phase 3) auth → bookmark → note.
 - **Relevance fixtures**: curated query → expected slugs, asserting top-N hits.
 - **Accessibility**: axe in component tests + manual audit of key pages.
@@ -303,12 +290,12 @@ Short log of key decisions and rationale. Full records can be added under `docs/
 | ADR | Decision | Rationale | Revisit when |
 | --- | --- | --- | --- |
 | ADR-1 | Next.js full-stack | SSR/ISR for SEO + fast reading, one codebase for solo dev | scaling needs a separate API |
-| ADR-2 | Postgres + Prisma | relational integrity, built-in FTS/pg_trgm, pgvector path | — |
-| ADR-3 | Canonical taxonomy + translation tables | consistent discovery across locales, clean fallback | adding more languages |
+| ADR-2 | JSON files, no database (supersedes Postgres + Prisma) | ~50 hand-curated readings; zero infra, git audit trail, static builds; Supabase free-tier limits were a further nudge | corpus exceeds a few hundred readings, non-developers must edit content, or Phase 3 needs shared user data |
+| ADR-3 | Canonical taxonomy + nested per-locale translations | consistent discovery across locales, clean fallback | adding more languages |
 | ADR-4 | Build-time AI, runtime AI-free | cheap, auditable, deterministic | content volume makes manual review a bottleneck |
 | ADR-5 | Keyword/tag search first | explainable, sufficient at ~50 readings | relevance proves insufficient (Phase 4) |
 | ADR-6 | Auth deferred to Phase 3 | validate discovery before identity overhead | early demand for saving |
 
 ## 17. Open Technical Items
 
-Mirrors `PLAN.md` Section 21 where technical: auth provider, DB host (Neon vs Supabase), Prisma FTS migration approach details, rate-limit strategy, analytics/privacy posture. None block Phase 1 scaffolding.
+Mirrors `PLAN.md` Section 21 where technical: auth provider, Phase 3 user-data storage, rate-limit strategy, analytics/privacy posture. None block Phase 1 scaffolding.
