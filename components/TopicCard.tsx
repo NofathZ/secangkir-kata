@@ -2,6 +2,8 @@ import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/domain/locale";
 import type { Topic } from "@/lib/domain/types";
 
+const tones = ["bg-surface", "bg-butter", "bg-blush"] as const;
+
 export function TopicCard({
   topic,
   locale,
@@ -14,11 +16,12 @@ export function TopicCard({
   statusTone?: "ok" | "growing";
 }) {
   const translation = topic.translations[locale];
+  const tone = tones[((topic.sortOrder % tones.length) + tones.length) % tones.length];
 
   return (
     <Link
       href={`/topics/${topic.key}`}
-      className="block rounded-2xl border border-line bg-surface p-5 transition-colors hover:border-edge sm:p-6"
+      className={`block rounded-[28px] border-2 border-ink p-5 shadow-pop transition-transform hover:-translate-y-0.5 sm:p-6 ${tone}`}
     >
       <span className="block font-serif text-2xl text-ink">
         {translation.label}

@@ -50,7 +50,7 @@ export default async function AboutPage({
           {howKeys.map((key) => (
             <li
               key={key}
-              className="rounded-2xl border border-line bg-surface px-6 py-5"
+              className="rounded-[28px] border-2 border-ink bg-surface px-6 py-5"
             >
               <p className="font-semibold">{t(`how.${key}.title`)}</p>
               <p className="mt-1 text-base text-muted">{t(`how.${key}.body`)}</p>
@@ -62,7 +62,7 @@ export default async function AboutPage({
       <section
         id="disclaimer"
         aria-labelledby="disclaimer-title"
-        className="mt-14 scroll-mt-6 rounded-[20px] bg-warm p-7 text-warm-ink"
+        className="mt-14 scroll-mt-6 rounded-[28px] border-2 border-ink bg-warm p-7 text-warm-ink"
       >
         <h2
           id="disclaimer-title"
@@ -88,11 +88,11 @@ export default async function AboutPage({
         <p className="mt-3 text-muted">{t("privacy2")}</p>
       </section>
 
-      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-8">
+      <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-8">
         <p className="font-serif text-[22px] italic">{common("tagline")}</p>
         <Link
           href="/"
-          className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-white transition-colors hover:bg-accent-strong"
+          className="btn-primary"
         >
           {t("cta")}
         </Link>

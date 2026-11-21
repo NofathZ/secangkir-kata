@@ -67,7 +67,7 @@ export default async function SearchPage({
             aria-current={activeTopic ? undefined : "true"}
             className={`${pill} ${
               activeTopic
-                ? "border border-edge text-ink hover:bg-chip"
+                ? "border-2 border-ink text-ink hover:bg-chip"
                 : "bg-accent font-medium text-white"
             }`}
           >
@@ -83,7 +83,7 @@ export default async function SearchPage({
                 className={`${pill} ${
                   active
                     ? "bg-accent font-medium text-white"
-                    : "border border-edge text-ink hover:bg-chip"
+                    : "border-2 border-ink text-ink hover:bg-chip"
                 }`}
               >
                 {topic.translations[locale].label}
@@ -99,7 +99,7 @@ export default async function SearchPage({
           <p className="mt-2 text-muted">{t("emptyBody")}</p>
           <Link
             href="/topics"
-            className="mt-6 inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-white transition-colors hover:bg-accent-strong"
+            className="mt-6 btn-primary"
           >
             {t("browseTopics")}
           </Link>

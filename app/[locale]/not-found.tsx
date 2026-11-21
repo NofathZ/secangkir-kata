@@ -15,7 +15,7 @@ export default async function NotFound() {
       <p className="mt-3 text-lg text-muted">{t("body")}</p>
       <Link
         href="/"
-        className="mt-8 inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-white transition-colors hover:bg-accent-strong"
+        className="mt-8 btn-primary"
       >
         {t("backHome")}
       </Link>

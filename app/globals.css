@@ -1,27 +1,57 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ground: #eef2ee;
-  --color-surface: #f8faf7;
-  --color-band: #e1eae4;
-  --color-line: #d5ddd7;
-  --color-edge: #b9c7bf;
-  --color-card-edge: #c8d4cc;
-  --color-ink: #1e2b29;
-  --color-muted: #51615e;
-  --color-accent: #2c5e58;
-  --color-accent-strong: #1e4742;
-  --color-chip: #dce7e1;
-  --color-chip-hover: #cddcd4;
-  --color-chip-ink: #234b46;
-  --color-warm: #f3e7d3;
-  --color-warm-ink: #4f3410;
+  --color-ground: #f4f1e2;
+  --color-surface: #ffffff;
+  --color-band: #dce9d3;
+  --color-line: #1f3629;
+  --color-edge: #1f3629;
+  --color-card-edge: #1f3629;
+  --color-ink: #1f3629;
+  --color-muted: #3c5546;
+  --color-accent: #2f6b46;
+  --color-accent-strong: #1f4d31;
+  --color-chip: #dce9d3;
+  --color-chip-hover: #c9ddbe;
+  --color-chip-ink: #1f3629;
+  --color-warm: #f5c9b8;
+  --color-warm-ink: #4a3329;
   --color-caution: #8a5a17;
+  --color-butter: #f7de7b;
+  --color-butter-strong: #f1d04f;
+  --color-blush: #f5c9b8;
+  --color-leaf: #8dbb8f;
+  --shadow-pop: 5px 5px 0 var(--color-ink);
+  --shadow-pop-lg: 8px 8px 0 var(--color-leaf);
 }
 
 @theme inline {
-  --font-sans: var(--font-instrument), system-ui, sans-serif;
-  --font-serif: var(--font-newsreader), Georgia, serif;
+  --font-sans: var(--font-dm-sans), system-ui, sans-serif;
+  --font-serif: var(--font-dm-serif), Georgia, serif;
+}
+
+@utility btn-primary {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--color-ink);
+  border-radius: 1.25rem;
+  background: var(--color-butter);
+  padding-inline: 1.5rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  transition: background-color 150ms;
+  &:hover {
+    background: var(--color-butter-strong);
+  }
+}
+
+@utility card-pop {
+  border: 2px solid var(--color-ink);
+  border-radius: 1.75rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-pop);
 }
 
 body {
@@ -33,6 +63,6 @@ body {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent);
+  outline: 3px solid var(--color-accent);
   outline-offset: 3px;
 }

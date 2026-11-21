@@ -66,7 +66,7 @@ export default async function ReadingPage({
 
         <aside
           aria-label={t("whyRelevant")}
-          className="mt-10 rounded-2xl bg-warm px-6 py-6 text-warm-ink sm:px-7"
+          className="mt-10 rounded-[28px] border-2 border-ink bg-warm px-6 py-6 text-warm-ink sm:px-7"
         >
           <p className="text-sm font-semibold uppercase tracking-[0.06em]">
             {t("whyRelevant")}
@@ -96,7 +96,7 @@ export default async function ReadingPage({
 
         <section
           aria-labelledby="original"
-          className="mt-14 rounded-[20px] border border-card-edge bg-surface p-6 sm:p-7"
+          className="mt-14 card-pop p-6 sm:p-7"
         >
           <h2 id="original" className="font-serif text-2xl font-medium">
             {t("originalHeading")}
@@ -119,7 +119,7 @@ export default async function ReadingPage({
                 href={book.obtainUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center rounded-full bg-accent px-6 font-semibold text-white transition-colors hover:bg-accent-strong"
+                className="btn-primary"
               >
                 {t("obtainBook")}
               </a>
@@ -158,7 +158,7 @@ export default async function ReadingPage({
                 <li key={other.slug}>
                   <Link
                     href={`/readings/${other.slug}`}
-                    className="block h-full rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-edge"
+                    className="block h-full rounded-[28px] border-2 border-ink bg-surface p-6 shadow-pop transition-transform hover:-translate-y-0.5"
                   >
                     <span className="block text-sm text-muted">
                       {other.book.title} · {other.book.author}

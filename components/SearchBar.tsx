@@ -27,7 +27,7 @@ export function SearchBar({
         action={action}
         method="get"
         role="search"
-        className="rounded-[20px] border border-card-edge bg-surface p-5 pb-4 text-left"
+        className="card-pop p-5 pb-4 text-left"
       >
         <label
           htmlFor="q"
@@ -58,7 +58,7 @@ export function SearchBar({
           {hint ? <span className="text-sm text-muted">{hint}</span> : <span />}
           <button
             type="submit"
-            className="inline-flex min-h-12 items-center rounded-full bg-accent px-7 font-semibold text-white transition-colors hover:bg-accent-strong"
+            className="btn-primary px-7"
           >
             {buttonLabel}
           </button>
@@ -85,11 +85,11 @@ export function SearchBar({
         placeholder={placeholder}
         autoComplete="off"
         maxLength={searchConfig.maxQueryLength}
-        className="min-h-14 min-w-0 flex-1 basis-72 rounded-full border border-edge bg-surface px-6 font-serif text-xl text-ink placeholder:text-muted/70"
+        className="min-h-14 min-w-0 flex-1 basis-72 rounded-full border-2 border-ink bg-surface px-6 font-serif text-xl text-ink placeholder:text-muted/70"
       />
       <button
         type="submit"
-        className="inline-flex min-h-14 items-center justify-center rounded-full bg-accent px-7 font-semibold text-white transition-colors hover:bg-accent-strong"
+        className="btn-primary min-h-14 px-7"
       >
         {buttonLabel}
       </button>

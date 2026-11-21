@@ -12,9 +12,9 @@ export async function SiteFooter() {
   ]);
 
   return (
-    <footer className="mt-auto border-t border-line">
+    <footer className="mt-auto border-t-2 border-ink bg-band">
       <div className="mx-auto flex w-full max-w-[1120px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-[15px] text-muted sm:px-10">
-        <span className="font-serif text-xl italic text-ink">
+        <span className="font-serif text-2xl text-ink">
           {common("siteName")}
         </span>
         <nav aria-label={t("label")} className="flex flex-wrap">

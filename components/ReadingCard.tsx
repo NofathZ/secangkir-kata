@@ -20,11 +20,11 @@ export async function ReadingCard({
   const chips = topics.filter((topic) => reading.topicKeys.includes(topic.key));
 
   return (
-    <article className="rounded-[20px] border border-card-edge bg-surface p-6 sm:px-8 sm:py-7">
+    <article className="card-pop p-6 sm:px-8 sm:py-7">
       <p className="text-sm text-muted">
         {reading.book.title} · {reading.book.author}
       </p>
-      <Heading className="mt-1.5 font-serif text-[28px] font-medium leading-tight">
+      <Heading className="mt-1.5 font-serif text-[28px] leading-tight">
         <Link
           href={`/readings/${reading.slug}`}
           className="text-ink transition-colors hover:text-accent"
@@ -32,7 +32,7 @@ export async function ReadingCard({
           {translation.title}
         </Link>
       </Heading>
-      <p className="mt-3.5 rounded-xl bg-warm px-4 py-3.5 text-base text-warm-ink">
+      <p className="mt-3.5 rounded-2xl border-2 border-ink bg-warm px-4 py-3.5 text-base text-warm-ink">
         <strong className="font-semibold">{t("whyShort")}:</strong>{" "}
         {translation.whyRelevant}
       </p>
@@ -44,7 +44,7 @@ export async function ReadingCard({
         </div>
         <Link
           href={`/readings/${reading.slug}`}
-          className="inline-flex min-h-11 items-center font-semibold text-accent hover:text-accent-strong"
+          className="inline-flex min-h-11 items-center font-bold text-accent underline underline-offset-4 hover:text-accent-strong"
         >
           {t("readThis")}
         </Link>
