@@ -1,0 +1,37 @@
+{
+  "v": 3,
+  "createdOnFiles": { "v": 1, "at": "2026-11-22T09:00:00Z" },
+  "title": "Words When — Warm Bright Design",
+  "launch": { "view": "canvas" },
+  "pages": [],
+  "boards": {
+    "Main.dc.html": { "x": 0, "y": 0, "w": 1360, "h": 1900, "title": "1 · Sticker (beranda)", "expand": "fill" },
+    "Reading.dc.html": { "x": 1440, "y": 0, "w": 1360, "h": 1500, "title": "1 · Sticker (detail bacaan)", "expand": "fill" },
+    "Mobile.dc.html": { "x": 2880, "y": 0, "w": 390, "h": 2100, "title": "1 · Sticker (mobile)", "expand": "fill" },
+    "Blob.dc.html": { "x": 0, "y": 2500, "w": 1360, "h": 1800, "title": "2 · Blob", "expand": "fill" },
+    "Sunrise.dc.html": { "x": 1440, "y": 2500, "w": 1360, "h": 1700, "title": "3 · Sunrise", "expand": "fill" },
+    "Zine.dc.html": { "x": 2880, "y": 2500, "w": 1360, "h": 1800, "title": "4 · Zine", "expand": "fill" },
+    "Dusk.dc.html": { "x": 4320, "y": 2500, "w": 1360, "h": 1700, "title": "5 · Dusk", "expand": "fill" },
+    "Letter.dc.html": { "x": 0, "y": 4500, "w": 1360, "h": 1600, "title": "6 · Letter", "expand": "fill" },
+    "Chat.dc.html": { "x": 1440, "y": 4500, "w": 1360, "h": 1600, "title": "7 · Chat", "expand": "fill" },
+    "Shelf.dc.html": { "x": 2880, "y": 4500, "w": 1360, "h": 1700, "title": "8 · Shelf", "expand": "fill" },
+    "Scrapbook.dc.html": { "x": 4320, "y": 4500, "w": 1360, "h": 1700, "title": "9 · Scrapbook", "expand": "fill" },
+    "ValuesSticker.dc.html": { "x": 0, "y": 6500, "w": 1360, "h": 1600, "title": "Nilai kami · Sticker", "expand": "fill" },
+    "ValuesBlob.dc.html": { "x": 1440, "y": 6500, "w": 1360, "h": 1600, "title": "Nilai kami · Blob", "expand": "fill" },
+    "Sage.dc.html": { "x": 0, "y": 8500, "w": 1360, "h": 1700, "title": "10 · Sage", "expand": "fill" },
+    "Lilac.dc.html": { "x": 1440, "y": 8500, "w": 1360, "h": 1700, "title": "11 · Lilac", "expand": "fill" },
+    "Sky.dc.html": { "x": 2880, "y": 8500, "w": 1360, "h": 1700, "title": "12 · Sky", "expand": "fill" },
+    "Rose.dc.html": { "x": 4320, "y": 8500, "w": 1360, "h": 1700, "title": "13 · Rose", "expand": "fill" },
+    "Teal.dc.html": { "x": 5760, "y": 8500, "w": 1360, "h": 1700, "title": "14 · Teal", "expand": "fill" },
+    "Meadow.dc.html": { "x": 0, "y": 10600, "w": 1360, "h": 1800, "title": "15 · Meadow (gabungan 10 + bingkai tegas)", "expand": "fill" },
+    "Logo.dc.html": { "x": 0, "y": 12600, "w": 1360, "h": 1760, "title": "16 · Logo (6 ide, palet Meadow)" },
+    "Logo2.dc.html": { "x": 1440, "y": 12600, "w": 1360, "h": 1760, "title": "17 · Logo (6 ide lanjutan)" }
+  },
+  "order": ["Main.dc.html", "Reading.dc.html", "Mobile.dc.html", "Blob.dc.html", "Sunrise.dc.html", "Zine.dc.html", "Dusk.dc.html", "Letter.dc.html", "Chat.dc.html", "Shelf.dc.html", "Scrapbook.dc.html", "ValuesSticker.dc.html", "ValuesBlob.dc.html", "Sage.dc.html", "Lilac.dc.html", "Sky.dc.html", "Rose.dc.html", "Teal.dc.html", "Meadow.dc.html", "Logo.dc.html", "Logo2.dc.html"],
+  "notes": {
+    "t1": { "x": 0, "y": 2200, "text": "Pilihan desain beranda: 1 Sticker · 2 Blob · 3 Sunrise · 4 Zine · 5 Dusk · 6 Letter · 7 Chat · 8 Shelf · 9 Scrapbook", "kind": "title1", "maxW": 5680 },
+    "t2": { "x": 0, "y": 8200, "text": "Palet warna lain: 10 Sage · 11 Lilac · 12 Sky · 13 Rose · 14 Teal", "kind": "title1", "maxW": 7120 },
+    "t3": { "x": 0, "y": 10300, "text": "Gabungan: Sage + bingkai tegas = Meadow", "kind": "title1", "maxW": 1360 }
+  },
+  "designSystems": []
+}

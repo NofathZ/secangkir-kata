@@ -4,22 +4,22 @@ Working notes for resuming. Product scope is in `PLAN.md`; architecture in `TECH
 
 ## Current state
 
-**Phase 1 (Foundation) — done and committed (`717d7a2`).** Storage then switched from the planned Postgres + Prisma to **JSON files** (see ADR-2 in `TECHNICAL_DOCUMENTATION.md`). That change is uncommitted until you commit it.
+**Phase 1 (Foundation) is done.** Storage is JSON files (ADR-2 in `TECHNICAL_DOCUMENTATION.md`). The site is **Indonesian only** for now, named **Secangkir Kata** (working name, pending domain and trademark check). The repo and package are still `words-when`.
 
 ### Done
 
-- Scaffold (Next.js `create-next-app`, stable): **Next 16.4.2, React 19.3, TS 5, Tailwind 4, ESLint 9**.
-- Deps: `next-intl@4.14.9`, `zod@4`, `vitest@5`, `@types/node@^24`.
-- i18n wired: `i18n/{routing,navigation,request}.ts`, `proxy.ts`, `messages/{en,id}.json`, `app/[locale]/layout.tsx`.
-- Content: `content/topics.json` (8 topics), `content/books.json` (4 books), `content/readings/<slug>.json` (6 readings, EN+ID). Readings reference books by `bookSlug` and topics by `topicKeys`.
-- Validation: `lib/validation/content.ts` (Zod schemas, duplicate and reference checks, `coverageWarnings`).
-- Data seam: `lib/data/load.ts` reads and validates `content/` (cached); `lib/data/index.ts` keeps the async accessors the pages use.
-- Search: `lib/config/search.ts`, `lib/search/{normalize,intent,index}.ts` (keyword/tag + intent→topic mapping, no AI).
-- UI (restyled to the approved design, Claude design canvas "Words When Design"): home, search (with topic filter), topics index ("still growing" labels), topic detail, reading detail (related readings), about (with `#disclaimer` and `#privacy` sections), not-found; `/disclaimer` redirects to `/about#disclaimer`. Components: `SearchBar` (hero/inline), `ReadingCard`, `TopicCard`, `TopicChip`, `SiteHeader`, `SiteFooter`, `LocaleSwitcher`. Theme tokens and fonts (Newsreader + Instrument Sans) live in `app/globals.css` and the locale layout.
-- Design left out on purpose: sort control on search (no date data yet) and the disabled Save/Note buttons (Phase 3).
-- Tests: `tests/unit/search.test.ts` and `tests/unit/content.test.ts` (13 passing). `npm run validate:content` runs the content tests.
+- Scaffold: **Next 16.4.2, React 19.3, TS 5, Tailwind 4, ESLint 9**. Deps: `next-intl`, `zod@4`, `vitest@5`.
+- i18n: single locale `id`. `i18n/{routing,navigation,request}.ts`, `proxy.ts`, `messages/id.json`. English was removed on purpose; adding a locale later touches `lib/domain/locale.ts`, `messages/`, the content translations, and the search dictionaries.
+- Content: `content/topics.json` (8 topics), `content/books.json` (4 Indonesian books), `content/readings/` (**empty on purpose**; the owner supplies quotes and readings are written from them).
+- Validation: `lib/validation/content.ts` (Zod, duplicate and reference checks, `coverageWarnings`).
+- Data seam: `lib/data/load.ts` (tolerates an empty readings folder), `lib/data/index.ts`.
+- Search: `lib/config/search.ts`, `lib/search/{normalize,intent,index}.ts` (Indonesian keyword and intent-to-topic, no AI).
+- UI: **Meadow** design (see `docs/design/`). Home, search, topics, topic detail, reading detail, about (with "catatan penting" at `#disclaimer` and `#privacy`), not-found. Fonts: Bricolage Grotesque (headings) and DM Sans (body). Logo: teacup with leaf steam (`components/LogoMark.tsx`, `app/icon.svg`).
+- Page transition: a steam veil rises from the bottom and lifts away once the next page is ready (`components/PageTransition.tsx`). It is skipped for `prefers-reduced-motion`.
+- Safeguarding: `docs/SAFEGUARDING.md`; crisis note points to Healing119 (119 ext 8).
+- Tests: 12 passing. Search and content tests use `tests/unit/fixtures.ts` so they do not depend on published content.
 - CI: `.github/workflows/ci.yml` (lint, typecheck, test, build).
-- **Verified:** lint clean, typecheck clean, 13/13 tests, `npm run build` → 41 static pages.
+- **Verified:** lint, typecheck, 12/12 tests, `npm run build` (16 static pages). The design and the transition were not checked visually by the assistant.
 
 ### Gotcha notes
 
@@ -31,18 +31,26 @@ Working notes for resuming. Product scope is in `PLAN.md`; architecture in `TECH
 
 ## Next steps
 
-### Phase 2 — Content
-- [ ] Grow the corpus toward ~10 books / ~50 readings; `npm run validate:content` warns on topics with fewer than 2 readings (currently several).
-- [ ] `scripts/generate-drafts.ts`: LLM drafts into `content/drafts/` for human review (build-time only).
-- [ ] Extend validation with rights/excerpt-length checks and provenance fields.
-- [ ] Search relevance fixtures (query → expected slugs).
-- [ ] If typo tolerance is needed, add a small prebuilt index (e.g. MiniSearch).
+### Content (Phase 2)
+- [ ] The owner sends quotes daily; each becomes a reading, reviewed before it ships. Start with 3 to 5 samples.
+- [ ] After the samples: settle the writing style and extend the schema (verbatim quote with page and a word cap, review status with reviewer and time) and show the quote on the reading page.
+- [ ] Sensitive books (suicide, depression) follow `docs/SAFEGUARDING.md`.
+- [ ] Aim for at least 2 readings per topic.
+- [ ] Search relevance fixtures (query to expected slugs).
+- [ ] A clearer search empty state while content is still thin ("bacaan masih disiapkan").
+
+### Open items
+- [ ] Upgrade Next.js 16.4.2 (security advisory shown on build).
+- [ ] Check domain, social handles, app stores and trademark for "Secangkir Kata"; then rename the repo.
+- [ ] PWA: manifest, PNG and apple icons.
+- [ ] Verify book metadata still unknown: year of *Setelah Melompat, Aku Ingin Hidup*, link for *Anak Kantoran*.
+- [ ] Confirm Healing119 operating hours before stating them in the UI.
 
 ### Later
-- [ ] Phase 3: auth + bookmarks + notes. Needs per-user storage (localStorage or a small DB); open: auth provider (`PLAN.md` §21).
+- [ ] Phase 3: auth, bookmarks, notes (per-user storage; auth provider still open, `PLAN.md` section 21).
 - [ ] Phase 4: evaluate search quality; optional semantic search.
-- [ ] Phase 5: accessibility pass, E2E (Playwright), SEO (sitemap/hreflang), deploy.
-- [ ] Add `docs/SAFEGUARDING.md` before public launch.
+- [ ] Phase 5: accessibility pass, E2E (Playwright), SEO (sitemap), deploy.
+- [ ] A designed "Nilai kami" page (see `docs/design/boards/ValuesSticker.dc.html`).
 
 ## Useful commands
 
