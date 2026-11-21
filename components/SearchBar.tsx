@@ -52,7 +52,7 @@ export function SearchBar({
               event.currentTarget.form?.requestSubmit();
             }
           }}
-          className="block w-full resize-none bg-transparent font-serif text-[22px] leading-[1.45] text-ink placeholder:text-muted/70 focus:outline-none"
+          className="block w-full resize-none bg-transparent text-xl leading-[1.45] text-ink placeholder:text-muted/70 focus:outline-none"
         />
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
           {hint ? <span className="text-sm text-muted">{hint}</span> : <span />}
@@ -85,7 +85,7 @@ export function SearchBar({
         placeholder={placeholder}
         autoComplete="off"
         maxLength={searchConfig.maxQueryLength}
-        className="min-h-14 min-w-0 flex-1 basis-72 rounded-full border-2 border-ink bg-surface px-6 font-serif text-xl text-ink placeholder:text-muted/70"
+        className="min-h-14 min-w-0 flex-1 basis-72 rounded-full border-2 border-ink bg-surface px-6 text-xl text-ink placeholder:text-muted/70"
       />
       <button
         type="submit"

@@ -51,7 +51,7 @@ export default async function SearchPage({
         defaultValue={query}
       />
 
-      <h1 className="mt-9 font-serif text-[28px] font-normal leading-tight sm:text-[32px]">
+      <h1 className="mt-9 font-display font-bold text-[28px] leading-tight sm:text-[32px]">
         {query && allResults.length > 0
           ? t("resultsHeading", { count: results.length })
           : t("heading")}
@@ -95,7 +95,7 @@ export default async function SearchPage({
 
       {query && allResults.length === 0 ? (
         <div className="mt-10 max-w-md">
-          <h2 className="font-serif text-2xl">{t("emptyTitle")}</h2>
+          <h2 className="font-display font-bold text-2xl">{t("emptyTitle")}</h2>
           <p className="mt-2 text-muted">{t("emptyBody")}</p>
           <Link
             href="/topics"

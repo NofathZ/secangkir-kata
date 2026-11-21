@@ -41,9 +41,9 @@ export default async function HomePage({
           <p className="inline-block rounded-full border-2 border-ink bg-blush px-[18px] py-2 text-sm font-bold">
             {common("tagline")}
           </p>
-          <h1 className="mt-5 font-serif text-[44px] font-normal leading-[1.04] tracking-[-0.02em] sm:text-[72px]">
+          <h1 className="mt-5 font-display font-bold text-[44px] leading-[1.04] tracking-[-0.02em] sm:text-[72px]">
             {headingLead}{" "}
-            <span className="italic [background:linear-gradient(transparent_58%,var(--color-butter)_58%,var(--color-butter)_92%,transparent_92%)] px-1.5">
+            <span className="[background:linear-gradient(transparent_58%,var(--color-butter)_58%,var(--color-butter)_92%,transparent_92%)] px-1.5">
               {headingLast}
             </span>
           </h1>
@@ -88,7 +88,7 @@ export default async function HomePage({
         <div className="mx-auto w-full max-w-[1120px] px-5 py-14 sm:px-10 sm:py-[72px]">
           <div className="mb-8 flex flex-wrap items-baseline justify-between gap-3">
             <div>
-              <h2 id="feel" className="font-serif text-[30px] font-normal sm:text-[44px]">
+              <h2 id="feel" className="font-display font-bold text-[30px] sm:text-[44px]">
                 {t("featuredHeading")}
               </h2>
             </div>
@@ -114,7 +114,7 @@ export default async function HomePage({
         >
           <div className="flex flex-wrap items-center gap-10 rounded-[40px] border-2 border-ink bg-ink p-8 text-ground shadow-pop-lg sm:p-[52px]">
             <div className="min-w-0 flex-1 basis-72">
-              <h2 id="begin" className="font-serif text-[30px] font-normal sm:text-[42px] sm:leading-[1.08]">
+              <h2 id="begin" className="font-display font-bold text-[30px] sm:text-[42px] sm:leading-[1.08]">
                 {t("beginHeading")}
               </h2>
               <p className="mt-3 text-lg text-[#cfe0c8]">{t("beginBody")}</p>

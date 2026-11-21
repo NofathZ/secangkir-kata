@@ -47,7 +47,7 @@ export default async function TopicPage({
         ← {t("back")}
       </Link>
 
-      <h1 className="mt-4 font-serif text-[38px] font-normal leading-[1.15] sm:text-5xl">
+      <h1 className="mt-4 font-display font-bold text-[38px] leading-[1.15] sm:text-5xl">
         {translation.label}
       </h1>
       {translation.description ? (

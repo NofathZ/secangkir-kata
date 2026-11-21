@@ -24,7 +24,7 @@ export async function ReadingCard({
       <p className="text-sm text-muted">
         {reading.book.title} · {reading.book.author}
       </p>
-      <Heading className="mt-1.5 font-serif text-[28px] leading-tight">
+      <Heading className="mt-1.5 font-display font-bold text-[28px] leading-tight">
         <Link
           href={`/readings/${reading.slug}`}
           className="text-ink transition-colors hover:text-accent"

@@ -23,7 +23,7 @@ export function TopicCard({
       href={`/topics/${topic.key}`}
       className={`block rounded-[28px] border-2 border-ink p-5 shadow-pop transition-transform hover:-translate-y-0.5 sm:p-6 ${tone}`}
     >
-      <span className="block font-serif text-2xl text-ink">
+      <span className="block font-display font-bold text-2xl text-ink">
         {translation.label}
       </span>
       {translation.description ? (

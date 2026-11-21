@@ -27,7 +27,7 @@
 
 @theme inline {
   --font-sans: var(--font-dm-sans), system-ui, sans-serif;
-  --font-serif: var(--font-dm-serif), Georgia, serif;
+  --font-display: var(--font-bricolage), var(--font-dm-sans), system-ui, sans-serif;
 }
 
 @utility btn-primary {
@@ -65,4 +65,79 @@ body {
 :focus-visible {
   outline: 3px solid var(--color-accent);
   outline-offset: 3px;
+}
+
+.steam-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(130%);
+}
+
+.steam-veil[data-phase="covering"] {
+  visibility: visible;
+  pointer-events: auto;
+  animation: steam-in 520ms cubic-bezier(0.6, 0.02, 0.3, 1) forwards;
+}
+
+.steam-veil[data-phase="waiting"] {
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.steam-veil[data-phase="revealing"] {
+  visibility: visible;
+  pointer-events: auto;
+  animation: steam-out 620ms cubic-bezier(0.5, 0, 0.35, 1) forwards;
+}
+
+@keyframes steam-in {
+  from {
+    transform: translateY(130%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes steam-out {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-130%);
+  }
+}
+
+@keyframes steam-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scaleY(0.8);
+  }
+  40% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-30px) scaleY(1.1);
+  }
+}
+
+@keyframes steam-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(24px, -18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .steam-veil {
+    display: none !important;
+  }
 }

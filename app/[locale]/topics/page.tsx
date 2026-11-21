@@ -37,7 +37,7 @@ export default async function TopicsPage({
       id="main"
       className="mx-auto w-full max-w-[1120px] flex-1 px-5 pb-20 pt-12 sm:px-10 sm:pt-16"
     >
-      <h1 className="font-serif text-[38px] font-normal leading-[1.15] sm:text-5xl">
+      <h1 className="font-display font-bold text-[38px] leading-[1.15] sm:text-5xl">
         {t("heading")}
       </h1>
       <p className="mt-3.5 max-w-[560px] text-lg text-muted sm:text-xl">

@@ -52,7 +52,7 @@ export default async function ReadingPage({
         <p className="mt-4 text-[15px] text-muted">
           {book.title} · {book.author}
         </p>
-        <h1 className="mt-2 font-serif text-[38px] font-normal leading-[1.12] tracking-[-0.01em] sm:text-[52px]">
+        <h1 className="mt-2 font-display font-bold text-[38px] leading-[1.12] tracking-[-0.01em] sm:text-[52px]">
           {translation.title}
         </h1>
 
@@ -71,7 +71,7 @@ export default async function ReadingPage({
           <p className="text-sm font-semibold uppercase tracking-[0.06em]">
             {t("whyRelevant")}
           </p>
-          <p className="mt-1.5 font-serif text-[21px] leading-[1.5]">
+          <p className="mt-1.5 text-xl leading-[1.5]">
             {translation.whyRelevant}
           </p>
         </aside>
@@ -80,7 +80,7 @@ export default async function ReadingPage({
           <h2 id="idea" className={sectionLabel}>
             {t("ideaHeading")}
           </h2>
-          <p className="mt-3 font-serif text-[22px] leading-[1.65]">
+          <p className="mt-3 text-xl leading-[1.65]">
             {translation.summary}
           </p>
         </section>
@@ -89,7 +89,7 @@ export default async function ReadingPage({
           <h2 id="reflection" className={sectionLabel}>
             {t("reflectionHeading")}
           </h2>
-          <p className="mt-3 whitespace-pre-line font-serif text-[22px] leading-[1.75]">
+          <p className="mt-3 whitespace-pre-line text-xl leading-[1.75]">
             {translation.reflection}
           </p>
         </section>
@@ -98,7 +98,7 @@ export default async function ReadingPage({
           aria-labelledby="original"
           className="mt-14 card-pop p-6 sm:p-7"
         >
-          <h2 id="original" className="font-serif text-2xl font-medium">
+          <h2 id="original" className="font-display font-bold text-2xl">
             {t("originalHeading")}
           </h2>
           <p className="mt-1.5 text-base text-muted">
@@ -140,7 +140,7 @@ export default async function ReadingPage({
         >
           <h2
             id="related"
-            className="mb-6 font-serif text-[28px] font-normal sm:text-3xl"
+            className="mb-6 font-display font-bold text-[28px] sm:text-3xl"
           >
             {t("relatedHeading")}
           </h2>
@@ -163,7 +163,7 @@ export default async function ReadingPage({
                     <span className="block text-sm text-muted">
                       {other.book.title} · {other.book.author}
                     </span>
-                    <span className="mt-1.5 block font-serif text-2xl leading-tight text-ink">
+                    <span className="mt-1.5 block font-display font-bold text-2xl leading-tight text-ink">
                       {other.translations[locale].title}
                     </span>
                     <span className="mt-2 block text-[15px] text-muted">
