@@ -2,8 +2,6 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/lib/domain/locale";
 
-const howKeys = ["words", "review", "noAi", "bilingual"] as const;
-
 export async function generateMetadata({
   params,
 }: {
@@ -33,31 +31,14 @@ export default async function AboutPage({
       id="main"
       className="mx-auto w-full max-w-[680px] flex-1 px-5 pb-20 pt-14 sm:px-6 sm:pt-[72px]"
     >
-      <h1 className="font-serif text-[38px] font-normal leading-[1.12] sm:text-[52px]">
+      <h1 className="font-display font-bold text-[38px] leading-[1.12] sm:text-[52px]">
         {t("title")}
       </h1>
 
-      <div className="mt-8 space-y-5 font-serif text-[22px] leading-[1.7]">
+      <div className="mt-8 space-y-5 text-xl leading-[1.7]">
         <p>{t("origin1")}</p>
         <p>{t("origin2")}</p>
       </div>
-
-      <section aria-labelledby="how" className="mt-14">
-        <h2 id="how" className="font-serif text-[30px] font-medium">
-          {t("howHeading")}
-        </h2>
-        <ul className="mt-5 flex list-none flex-col gap-4 p-0">
-          {howKeys.map((key) => (
-            <li
-              key={key}
-              className="rounded-[28px] border-2 border-ink bg-surface px-6 py-5"
-            >
-              <p className="font-semibold">{t(`how.${key}.title`)}</p>
-              <p className="mt-1 text-base text-muted">{t(`how.${key}.body`)}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <section
         id="disclaimer"
@@ -66,7 +47,7 @@ export default async function AboutPage({
       >
         <h2
           id="disclaimer-title"
-          className="font-serif text-[28px] font-medium"
+          className="font-display font-bold text-[28px]"
         >
           {d("title")}
         </h2>
@@ -81,7 +62,7 @@ export default async function AboutPage({
         aria-labelledby="privacy-title"
         className="mt-14 scroll-mt-6"
       >
-        <h2 id="privacy-title" className="font-serif text-[30px] font-medium">
+        <h2 id="privacy-title" className="font-display font-bold text-[30px]">
           {t("privacyHeading")}
         </h2>
         <p className="mt-4 text-muted">{t("privacy1")}</p>
@@ -89,7 +70,7 @@ export default async function AboutPage({
       </section>
 
       <div className="mt-14 flex flex-wrap items-center justify-between gap-4 border-t-2 border-ink pt-8">
-        <p className="font-serif text-[22px] italic">{common("tagline")}</p>
+        <p className="text-xl">{common("tagline")}</p>
         <Link
           href="/"
           className="btn-primary"

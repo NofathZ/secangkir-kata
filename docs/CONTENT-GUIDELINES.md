@@ -4,7 +4,7 @@ How to write, review, and publish a reading. Content is the product — these ru
 
 ## 1. What a reading is
 
-A reading is one meaning-bearing unit a user can find, read, and (later) bookmark. Each reading has an English and an Indonesian version sharing the same canonical `Reading` record and topics.
+A reading is one meaning-bearing unit a user can find, read, and (later) bookmark. For now each reading is Indonesian only (`translations.id`). Other languages are deferred.
 
 Fields per reading (see `PLAN.md` Section 10):
 
@@ -51,11 +51,12 @@ Rules:
 - Tag broadly enough that every theme has enough readings. **Coverage rule:** aim for ≥2 readings per topic; mark thin topics as "still growing" rather than hiding them.
 - Starter theme clusters: heartbreak/rejection, grief/loss, letting go, guilt/regret, self-acceptance, self-worth, anxiety, loneliness, career-setback, growth/motivation, family-conflict, relationships, transitions, purpose/meaning.
 
-## 6. Bilingual requirement
+## 6. Language
 
-- Every published reading needs both `en` and `id` versions.
-- Translations must preserve meaning and tone, not be literal word-for-word.
-- If a translation is missing, the content stays out of that locale's search until it is done; the UI shows the other locale with a "not yet translated" notice.
+- The site is Indonesian-only for now. Every reading has `translations.id` only.
+- Use natural, warm Indonesian ("kamu"), not literal or stiff phrasing.
+- English is deferred. Adding a locale later means adding it to `lib/domain/locale.ts`, `messages/`, and the content translations.
+- Readings from sources that deal with suicide, self-harm, or depression must follow `docs/SAFEGUARDING.md`.
 
 ## 7. Authoring workflow
 

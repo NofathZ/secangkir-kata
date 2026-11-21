@@ -4,14 +4,14 @@ Guidance for anyone — human or AI agent — working in this repository. Read [
 
 ## Project state
 
-Phase 1 (foundation) is scaffolded: Next.js App Router + TypeScript + Tailwind 4, next-intl (`en`/`id`), Vitest, and CI. Content is JSON in `content/`, validated with Zod and read through `lib/data` — **there is no database**. See `docs/PROGRESS.md` for what's next.
+Phase 1 (foundation) is scaffolded: Next.js App Router + TypeScript + Tailwind 4, next-intl (Indonesian only for now), Vitest, and CI. Content is JSON in `content/`, validated with Zod and read through `lib/data` — **there is no database**. See `docs/PROGRESS.md` for what's next.
 
 ## Stack
 
 - Next.js (App Router) + TypeScript (strict)
 - Content: JSON files in `content/` (no database)
 - Search: in-memory keyword match + intent→topic mapping (no runtime AI)
-- Tailwind CSS · next-intl (locales: `en`, `id`)
+- Tailwind CSS · next-intl (locale: `id` only for now)
 - Tests: Vitest (unit/integration), Playwright (E2E)
 - Hosting: Vercel
 
@@ -37,7 +37,7 @@ CI must pass lint, typecheck, test, and build before deploy.
 
 - **TypeScript strict.** No `any` without justification. Validate all external input with Zod.
 - **No comments unless asked.** Code should read clearly on its own.
-- **Both locales.** Any user-facing string must exist in `en` and `id` message catalogs. Content must have both translations or be explicitly flagged as missing.
+- **Indonesian first.** The site is Indonesian-only for now. User-facing strings live in `messages/id.json`; content has `translations.id` only. English is deferred until later.
 - **Canonical taxonomy.** Topics use language-neutral keys; never create locale-specific topic keys.
 - **No runtime AI.** LLM calls happen only in the build-time content pipeline.
 - **Rights first.** Respect `rightsStatus`; never store verbatim text beyond the allowed cap. See `docs/CONTENT-GUIDELINES.md`.
@@ -56,7 +56,7 @@ CI must pass lint, typecheck, test, and build before deploy.
 ## Workflow
 
 1. Check `PLAN.md` / `TECHNICAL_DOCUMENTATION.md` for the relevant requirement or decision.
-2. Implement with tests; keep both locales working.
+2. Implement with tests.
 3. Run lint, typecheck, and tests before considering work done.
 4. Content changes are data: add to `content/`, run `npm run validate:content` — do not hardcode content in components.
 

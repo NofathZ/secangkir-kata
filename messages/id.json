@@ -1,10 +1,10 @@
 {
   "metadata": {
-    "title": "words when",
+    "title": "Secangkir Kata",
     "description": "Temukan bacaan yang tepat untuk apa yang sedang kamu jalani."
   },
   "common": {
-    "siteName": "words when",
+    "siteName": "Secangkir Kata",
     "tagline": "Sebagian kata menemukan kita di waktu yang tepat.",
     "skipToContent": "Langsung ke konten"
   },
@@ -19,7 +19,7 @@
     "searchLabel": "Apa yang ada di pikiranmu?",
     "searchPlaceholder": "Aku susah move on dari dia…",
     "searchButton": "Cari bacaan",
-    "searchHint": "Bahasa Indonesia atau English",
+    "searchHint": "Tulis dengan bahasamu sendiri",
     "starters": {
       "ex": "Aku susah move on dari dia",
       "alone": "Aku merasa sendirian",
@@ -73,7 +73,7 @@
     "shares": "Sama-sama tentang: {topics}",
     "back": "Semua topik",
     "note": "Tempat untuk merenung, bukan pengganti bantuan profesional kesehatan mental.",
-    "noteLink": "Baca penafian",
+    "noteLink": "Baca catatan penting",
     "rights": {
       "public_domain": "Domain publik",
       "licensed": "Berlisensi",
@@ -85,39 +85,17 @@
     "title": "Mengapa ini ada",
     "origin1": "Ini berawal dari proyek pribadi. Setelah patah hati pertama, membaca membuatku merasa dipeluk. Aku ingin memberi orang lain kehangatan dan keteguhan yang sama, supaya mereka bisa terus melangkah apa pun yang sedang dihadapi.",
     "origin2": "Patah hati adalah awalnya, bukan batasnya. Kamu boleh datang dengan duka, keluarga yang sulit, kemunduran di tempat kerja, kesepian, atau sekadar minggu yang berat.",
-    "howHeading": "Bagaimana bacaan dibuat",
-    "how": {
-      "words": {
-        "title": "Ditulis dengan kata-kata kami sendiri",
-        "body": "Setiap bacaan adalah tafsir orisinal atas sebuah gagasan, selalu menyebut penulis dan bukunya. Kami tidak menyalin kutipan panjang."
-      },
-      "review": {
-        "title": "Setiap bacaan ditinjau manusia",
-        "body": "Draf bisa dimulai dengan bantuan AI, tetapi tidak ada yang terbit sebelum manusia memeriksa nada, ketepatan, dan hak ciptanya."
-      },
-      "noAi": {
-        "title": "Tidak ada AI yang menjawabmu",
-        "body": "Saat kamu mencari, yang muncul adalah halaman yang kami pilih dan tinjau, bukan teks karangan model saat itu juga."
-      },
-      "bilingual": {
-        "title": "Dalam bahasa Indonesia dan Inggris",
-        "body": "Setiap bacaan tersedia dalam kedua bahasa, jadi kamu bisa berganti tanpa kehilangan tempat."
-      }
-    },
     "privacyHeading": "Privasimu",
     "privacy1": "Kamu tidak perlu akun untuk membaca atau mencari.",
     "privacy2": "Apa yang kamu ketik di kotak pencarian hanya dipakai untuk mencarikan bacaan untukmu.",
     "cta": "Cari sesuatu untuk dibaca"
   },
   "disclaimerPage": {
-    "title": "Bantuan & penafian",
-    "intro": "words when adalah tempat menemukan bacaan yang menyapamu di kondisimu sekarang. Ini bukan terapi, diagnosis, atau pengganti perawatan profesional.",
+    "title": "Bantuan & catatan penting",
+    "intro": "Secangkir Kata adalah tempat menemukan bacaan yang menyapamu di kondisimu sekarang. Ini bukan terapi, diagnosis, atau pengganti perawatan profesional.",
     "notTherapy": "Jika kamu sedang berjuang dengan kesehatan mentalmu, tolong hubungi profesional yang kompeten. Bacaan bisa menemanimu, tapi tidak bisa mengobatimu.",
     "crisisHeading": "Jika kamu dalam krisis",
-    "crisisBody": "Tolong hubungi layanan darurat setempat atau saluran bantuan krisis di daerahmu, atau sapa orang yang kamu percaya. Kamu tidak harus menanggung ini sendirian."
-  },
-  "localeSwitcher": {
-    "label": "Bahasa"
+    "crisisBody": "Hubungi Healing119 dari Kemenkes lewat 119 ekstensi 8 atau di healing119.id. Jika kamu dalam bahaya langsung, datangi IGD terdekat atau hubungi orang yang kamu percaya sekarang. Kamu tidak harus menanggung ini sendirian."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -127,6 +105,6 @@
   "footer": {
     "label": "Footer",
     "privacy": "Privasi",
-    "disclaimer": "Penafian"
+    "disclaimer": "Catatan penting"
   }
 }

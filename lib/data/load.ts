@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { validateContent } from "@/lib/validation/content";
 import type { Reading, Topic } from "@/lib/domain/types";
@@ -10,9 +10,12 @@ function readJson(file: string): unknown {
 }
 
 export function readRawContent() {
-  const readingFiles = readdirSync(path.join(contentDir, "readings"))
-    .filter((file) => file.endsWith(".json"))
-    .sort();
+  const readingsDir = path.join(contentDir, "readings");
+  const readingFiles = existsSync(readingsDir)
+    ? readdirSync(readingsDir)
+        .filter((file) => file.endsWith(".json"))
+        .sort()
+    : [];
 
   return {
     topics: readJson("topics.json"),

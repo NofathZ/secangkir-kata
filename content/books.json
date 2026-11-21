@@ -1,34 +1,31 @@
 [
   {
-    "slug": "meditations",
-    "title": "Meditations",
-    "author": "Marcus Aurelius",
-    "originalLanguage": "grc",
-    "firstPublishedYear": 180,
-    "obtainUrl": "https://www.gutenberg.org/ebooks/2680"
+    "slug": "seporsi-mie-ayam-sebelum-mati",
+    "title": "Seporsi Mie Ayam Sebelum Mati",
+    "author": "Brian Khrisna",
+    "originalLanguage": "id",
+    "firstPublishedYear": 2025,
+    "obtainUrl": "https://www.gramedia.com/products/seporsi-mie-ayam-sebelum-mati"
   },
   {
-    "slug": "the-prophet",
-    "title": "The Prophet",
-    "author": "Kahlil Gibran",
-    "originalLanguage": "en",
-    "firstPublishedYear": 1923,
-    "obtainUrl": "https://www.gutenberg.org/ebooks/58585"
+    "slug": "setelah-melompat-aku-ingin-hidup",
+    "title": "Setelah Melompat, Aku Ingin Hidup",
+    "author": "Brian Khrisna",
+    "originalLanguage": "id",
+    "obtainUrl": "https://www.gramedia.com/products/setelah-melompat-aku-ingin-hidup"
   },
   {
-    "slug": "letters-from-a-stoic",
-    "title": "Letters from a Stoic",
-    "author": "Seneca",
-    "originalLanguage": "la",
-    "firstPublishedYear": 65,
-    "obtainUrl": "https://www.gutenberg.org/ebooks/56075"
+    "slug": "lagi-probation",
+    "title": "Lagi Probation: Menikmati Perjalanan Mencari Kerja",
+    "author": "Samuel Ray",
+    "originalLanguage": "id",
+    "obtainUrl": "https://www.gramedia.com/products/lagi-probation-menikmati-perjalanan-mencari-kerja"
   },
   {
-    "slug": "essays",
-    "title": "Essays",
-    "author": "Michel de Montaigne",
-    "originalLanguage": "fr",
-    "firstPublishedYear": 1580,
-    "obtainUrl": "https://www.gutenberg.org/ebooks/3601"
+    "slug": "anak-kantoran",
+    "title": "Anak Kantoran: Perjalanan Memaknai Hidup Dewasa Muda di Dunia Kerja",
+    "author": "Samuel Ray",
+    "originalLanguage": "id",
+    "firstPublishedYear": 2023
   }
 ]

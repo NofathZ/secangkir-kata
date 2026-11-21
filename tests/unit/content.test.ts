@@ -1,12 +1,18 @@
 import { describe, expect, it } from "vitest";
 import { readRawContent } from "@/lib/data/load";
 import { coverageWarnings, validateContent } from "@/lib/validation/content";
+import { fixtureReadingFile } from "./fixtures";
 
 describe("content", () => {
   const raw = readRawContent();
 
   it("passes schema and referential validation", () => {
     expect(() => validateContent(raw)).not.toThrow();
+  });
+
+  it("accepts a valid reading that points at a real book and topic", () => {
+    const valid = { ...raw, readings: [fixtureReadingFile] };
+    expect(validateContent(valid).readings).toHaveLength(1);
   });
 
   it("reports topics below the coverage target", () => {
@@ -16,8 +22,10 @@ describe("content", () => {
   });
 
   it("rejects a reading that points at an unknown topic or book", () => {
-    const [reading] = raw.readings as Record<string, unknown>[];
-    const broken = { ...raw, readings: [{ ...reading, bookSlug: "nope", topicKeys: ["nope"] }] };
+    const broken = {
+      ...raw,
+      readings: [{ ...fixtureReadingFile, bookSlug: "nope", topicKeys: ["nope"] }],
+    };
     expect(() => validateContent(broken)).toThrow(/unknown book[\s\S]*unknown topic/);
   });
 });

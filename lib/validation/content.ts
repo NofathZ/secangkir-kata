@@ -18,7 +18,7 @@ export const topicSchema: z.ZodType<Topic> = z.object({
   key: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/),
   type: z.enum(["situation", "emotion", "theme", "life_stage"]),
   sortOrder: z.number().int(),
-  translations: z.object({ en: topicTranslationSchema, id: topicTranslationSchema }),
+  translations: z.object({ id: topicTranslationSchema }),
 });
 
 export const bookSchema: z.ZodType<Book> = z.object({
@@ -42,7 +42,7 @@ export const readingFileSchema = z.object({
   ]),
   relevanceWeight: z.number().min(0).max(100),
   topicKeys: z.array(z.string().min(1)).min(1),
-  translations: z.object({ en: readingTranslationSchema, id: readingTranslationSchema }),
+  translations: z.object({ id: readingTranslationSchema }),
 });
 
 export type ReadingFile = z.infer<typeof readingFileSchema>;
