@@ -1,11 +1,11 @@
 import { defineRouting } from "next-intl/routing";
-import { defaultLocale, locales } from "@/lib/domain/locale";
+import { defaultLocale, enabledLocales } from "@/lib/domain/locale";
 
-export { defaultLocale, locales };
+export { defaultLocale, enabledLocales as locales };
 export type { Locale } from "@/lib/domain/locale";
 
 export const routing = defineRouting({
-  locales,
+  locales: enabledLocales,
   defaultLocale,
   localePrefix: "always",
 });

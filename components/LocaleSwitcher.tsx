@@ -2,7 +2,7 @@
 
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
-import { locales, type Locale } from "@/lib/domain/locale";
+import { enabledLocales, type Locale } from "@/lib/domain/locale";
 
 const labels: Record<Locale, string> = { en: "EN", id: "ID" };
 
@@ -11,12 +11,14 @@ export function LocaleSwitcher() {
   const pathname = usePathname();
   const t = useTranslations("localeSwitcher");
 
+  if (enabledLocales.length < 2) return null;
+
   return (
     <nav
       aria-label={t("label")}
-      className="flex overflow-hidden rounded-full border border-edge text-sm"
+      className="flex overflow-hidden rounded-full border-2 border-ink text-sm"
     >
-      {locales.map((locale) => {
+      {enabledLocales.map((locale) => {
         const active = locale === activeLocale;
         return (
           <Link
