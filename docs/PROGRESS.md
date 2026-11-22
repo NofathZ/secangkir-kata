@@ -4,7 +4,7 @@ Working notes for resuming. Product scope is in `PLAN.md`; architecture in `TECH
 
 ## Current state
 
-**Phase 1 (Foundation) is done.** Storage is JSON files (ADR-2 in `TECHNICAL_DOCUMENTATION.md`). The site is **Indonesian only** for now, named **Secangkir Kata** (working name, pending domain and trademark check). The repo and package are still `words-when`.
+**Phase 1 (Foundation) is done.** Storage is JSON files (ADR-2 in `TECHNICAL_DOCUMENTATION.md`). The site is **Indonesian only** for now, named **Secangkir Kata** (working name, pending domain and trademark check). The repo and package are now `secangkir-kata`.
 
 ### Done
 
@@ -41,7 +41,7 @@ Working notes for resuming. Product scope is in `PLAN.md`; architecture in `TECH
 
 ### Open items
 - [ ] Upgrade Next.js 16.4.2 (security advisory shown on build).
-- [ ] Check domain, social handles, app stores and trademark for "Secangkir Kata"; then rename the repo.
+- [ ] Check domain, social handles, app stores and trademark for "Secangkir Kata". (Repo and package already renamed to `secangkir-kata`.)
 - [ ] PWA: manifest, PNG and apple icons.
 - [ ] Verify book metadata still unknown: year of *Setelah Melompat, Aku Ingin Hidup*, link for *Anak Kantoran*.
 - [ ] Confirm Healing119 operating hours before stating them in the UI.

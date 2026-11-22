@@ -1,6 +1,6 @@
 # Secangkir Kata
 
-> Working name until a final check of domain and trademark. The repository and package are still called `words-when`.
+> Working name until a final check of domain and trademark. The repository and package are called `secangkir-kata`.
 
 A contextual reading library. Some words find us at the right time.
 

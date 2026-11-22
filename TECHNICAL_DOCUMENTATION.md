@@ -89,7 +89,7 @@ graph TB
 ## 5. Repository Layout
 
 ```
-words-when/
+secangkir-kata/
 ├── app/                        # Next.js App Router
 │   └── [locale]/
 │       ├── page.tsx            # home
