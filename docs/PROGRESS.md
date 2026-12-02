@@ -8,7 +8,7 @@ Working notes for resuming. Product scope is in `PLAN.md`; architecture in `TECH
 
 ### Done
 
-- Scaffold: **Next 16.4.2, React 19.3, TS 5, Tailwind 4, ESLint 9**. Deps: `next-intl`, `zod@4`, `vitest@5`.
+- Scaffold: **Next 16.5.0, React 19.3, TS 5, Tailwind 4, ESLint 9**. Deps: `next-intl`, `zod@4`, `vitest@5`.
 - i18n: single locale `id`. `i18n/{routing,navigation,request}.ts`, `proxy.ts`, `messages/id.json`. English was removed on purpose; adding a locale later touches `lib/domain/locale.ts`, `messages/`, the content translations, and the search dictionaries.
 - Content: `content/topics.json` (8 topics), `content/books.json` (4 Indonesian books), `content/readings/` (**empty on purpose**; the owner supplies quotes and readings are written from them).
 - Validation: `lib/validation/content.ts` (Zod, duplicate and reference checks, `coverageWarnings`).
@@ -40,7 +40,7 @@ Working notes for resuming. Product scope is in `PLAN.md`; architecture in `TECH
 - [ ] A clearer search empty state while content is still thin ("bacaan masih disiapkan").
 
 ### Open items
-- [ ] Upgrade Next.js 16.4.2 (security advisory shown on build).
+- [x] Upgrade Next.js 16.4.2 to 16.5.0 (security advisory), done 2026-12-02.
 - [ ] Check domain, social handles, app stores and trademark for "Secangkir Kata". (Repo and package already renamed to `secangkir-kata`.)
 - [ ] PWA: manifest, PNG and apple icons.
 - [ ] Verify book metadata still unknown: year of *Setelah Melompat, Aku Ingin Hidup*, link for *Anak Kantoran*.
