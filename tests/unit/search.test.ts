@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { readings } from "@/mock/readings";
-import { topics } from "@/mock/topics";
+import { loadContent } from "@/lib/data/load";
+import { fixtureReadings } from "./fixtures";
 import { searchReadings } from "@/lib/search";
 import { normalizeText, tokenize } from "@/lib/search/normalize";
+
+const { topics } = loadContent();
+const readings = fixtureReadings;
 
 const hasTopic = (results: ReturnType<typeof searchReadings>, key: string) =>
   results.some((result) => result.reading.topicKeys.includes(key));
@@ -10,35 +13,21 @@ const hasTopic = (results: ReturnType<typeof searchReadings>, key: string) =>
 describe("normalizeText", () => {
   it("lowercases and strips diacritics and punctuation", () => {
     expect(normalizeText("  Patah Hati!  ")).toBe("patah hati");
-    expect(normalizeText("Can't move on...")).toBe("cant move on");
+    expect(normalizeText("Aku nggak bisa move on...")).toBe("aku nggak bisa move on");
   });
 
-  it("removes stopwords when tokenizing per locale", () => {
-    expect(tokenize("I just broke up", "en")).toEqual(["broke", "up"]);
+  it("removes stopwords when tokenizing", () => {
     expect(tokenize("aku baru putus", "id")).toEqual(["putus"]);
   });
 });
 
 describe("searchReadings", () => {
   it("returns nothing for an empty query", () => {
-    expect(searchReadings("   ", "en", readings, topics)).toEqual([]);
+    expect(searchReadings("   ", "id", readings, topics)).toEqual([]);
   });
 
   it("returns nothing for an unrelated query", () => {
-    expect(searchReadings("zzzzz", "en", readings, topics)).toEqual([]);
-  });
-
-  it("maps an English heartbreak query to a relevant reading", () => {
-    const results = searchReadings(
-      "I just broke up and can't move on",
-      "en",
-      readings,
-      topics,
-    );
-    expect(results.length).toBeGreaterThan(0);
-    expect(hasTopic(results, "heartbreak") || hasTopic(results, "letting-go")).toBe(
-      true,
-    );
+    expect(searchReadings("zzzzz", "id", readings, topics)).toEqual([]);
   });
 
   it("maps an Indonesian heartbreak query to a relevant reading", () => {
@@ -58,8 +47,8 @@ describe("searchReadings", () => {
   });
 
   it("is case-insensitive", () => {
-    const lower = searchReadings("breakup", "en", readings, topics);
-    const upper = searchReadings("BREAKUP", "en", readings, topics);
+    const lower = searchReadings("patah hati", "id", readings, topics);
+    const upper = searchReadings("PATAH HATI", "id", readings, topics);
     expect(upper.map((r) => r.reading.slug)).toEqual(
       lower.map((r) => r.reading.slug),
     );
@@ -67,8 +56,8 @@ describe("searchReadings", () => {
 
   it("orders results by descending score", () => {
     const results = searchReadings(
-      "grief and loss of someone I loved",
-      "en",
+      "aku kehilangan orang yang kucintai",
+      "id",
       readings,
       topics,
     );

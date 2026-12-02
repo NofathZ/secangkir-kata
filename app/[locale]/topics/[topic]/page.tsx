@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { ReadingCard } from "@/components/ReadingCard";
+import { contentConfig } from "@/lib/config/content";
 import {
   getReadingsByTopic,
   getTopicByKey,
@@ -32,37 +33,45 @@ export default async function TopicPage({
     getTopics(),
   ]);
   const translation = topic.translations[locale];
+  const growing = readings.length < contentConfig.minReadingsPerTopic;
 
   return (
-    <main className="mx-auto w-full max-w-3xl flex-1 px-6 py-16">
+    <main
+      id="main"
+      className="mx-auto w-full max-w-[820px] flex-1 px-5 pb-20 pt-10 sm:px-6 sm:pt-14"
+    >
       <Link
         href="/topics"
-        className="text-sm text-zinc-500 underline-offset-4 transition-colors hover:text-zinc-800 hover:underline"
+        className="inline-flex min-h-11 items-center text-[15px] text-muted hover:text-accent"
       >
-        ← {t("heading")}
+        ← {t("back")}
       </Link>
 
-      <h1 className="mt-6 text-2xl font-semibold tracking-tight text-zinc-900">
+      <h1 className="mt-4 font-display font-bold text-[38px] leading-[1.15] sm:text-5xl">
         {translation.label}
       </h1>
       {translation.description ? (
-        <p className="mt-2 max-w-xl text-zinc-600">{translation.description}</p>
+        <p className="mt-3.5 max-w-[560px] text-lg text-muted sm:text-xl">
+          {translation.description}
+        </p>
       ) : null}
-      <p className="mt-4 text-sm text-zinc-500">
-        {t("readingsCount", { count: readings.length })}
+      <p
+        className={`mt-4 text-sm font-medium ${
+          growing ? "text-caution" : "text-chip-ink"
+        }`}
+      >
+        {growing
+          ? t("stillGrowing", { count: readings.length })
+          : t("readingsCount", { count: readings.length })}
       </p>
 
-      <div className="mt-8 space-y-4">
+      <ul className="mt-8 flex list-none flex-col gap-5 p-0">
         {readings.map((reading) => (
-          <ReadingCard
-            key={reading.slug}
-            reading={reading}
-            locale={locale}
-            topics={topics}
-            reason={reading.translations[locale].whyRelevant}
-          />
+          <li key={reading.slug}>
+            <ReadingCard reading={reading} locale={locale} topics={topics} />
+          </li>
         ))}
-      </div>
+      </ul>
     </main>
   );
 }

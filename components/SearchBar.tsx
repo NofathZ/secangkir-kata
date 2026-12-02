@@ -1,41 +1,95 @@
-export function SearchBar({
-  action,
-  placeholder,
-  buttonLabel,
-  defaultValue = "",
-  size = "md",
-}: {
+"use client";
+
+import { searchConfig } from "@/lib/config/search";
+
+type SearchBarProps = {
   action: string;
+  label: string;
   placeholder: string;
   buttonLabel: string;
   defaultValue?: string;
-  size?: "md" | "lg";
-}) {
-  const inputSize = size === "lg" ? "px-5 py-3.5 text-base" : "px-4 py-2.5 text-sm";
+  variant?: "hero" | "inline";
+  hint?: string;
+};
+
+export function SearchBar({
+  action,
+  label,
+  placeholder,
+  buttonLabel,
+  defaultValue = "",
+  variant = "inline",
+  hint,
+}: SearchBarProps) {
+  if (variant === "hero") {
+    return (
+      <form
+        action={action}
+        method="get"
+        role="search"
+        className="card-pop p-5 pb-4 text-left"
+      >
+        <label
+          htmlFor="q"
+          className="mb-2 block text-sm font-semibold text-muted"
+        >
+          {label}
+        </label>
+        <textarea
+          id="q"
+          name="q"
+          rows={3}
+          defaultValue={defaultValue}
+          placeholder={placeholder}
+          maxLength={searchConfig.maxQueryLength}
+          onKeyDown={(event) => {
+            if (
+              event.key === "Enter" &&
+              !event.shiftKey &&
+              !event.nativeEvent.isComposing
+            ) {
+              event.preventDefault();
+              event.currentTarget.form?.requestSubmit();
+            }
+          }}
+          className="block w-full resize-none bg-transparent text-xl leading-[1.45] text-ink placeholder:text-muted/70 focus:outline-none"
+        />
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          {hint ? <span className="text-sm text-muted">{hint}</span> : <span />}
+          <button
+            type="submit"
+            className="btn-primary px-7"
+          >
+            {buttonLabel}
+          </button>
+        </div>
+      </form>
+    );
+  }
 
   return (
     <form
       action={action}
       method="get"
       role="search"
-      className="flex w-full flex-col gap-2 sm:flex-row"
+      className="flex flex-wrap gap-3"
     >
       <label htmlFor="q" className="sr-only">
-        {buttonLabel}
+        {label}
       </label>
       <input
         id="q"
-        type="search"
         name="q"
+        type="search"
         defaultValue={defaultValue}
         placeholder={placeholder}
         autoComplete="off"
-        maxLength={200}
-        className={`w-full flex-1 rounded-full border border-zinc-300 bg-white text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-500 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 ${inputSize}`}
+        maxLength={searchConfig.maxQueryLength}
+        className="min-h-14 min-w-0 flex-1 basis-72 rounded-full border-2 border-ink bg-surface px-6 text-xl text-ink placeholder:text-muted/70"
       />
       <button
         type="submit"
-        className={`rounded-full bg-zinc-900 font-medium text-white transition-colors hover:bg-zinc-700 ${inputSize}`}
+        className="btn-primary min-h-14 px-7"
       >
         {buttonLabel}
       </button>

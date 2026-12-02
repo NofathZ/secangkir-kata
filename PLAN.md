@@ -57,15 +57,14 @@ These were agreed before planning and are treated as fixed for the MVP:
 | Area | Decision |
 | --- | --- |
 | Framework | Next.js (App Router) + TypeScript |
-| Database | PostgreSQL (Neon or Supabase) |
-| ORM | Prisma |
-| Search | Keyword/tag-based (Postgres FTS + pg_trgm), no vector search in MVP |
+| Data store | JSON files in `content/`, validated with Zod and read at build time (no database in MVP) |
+| Search | Keyword/tag-based, in-memory over the JSON corpus, no vector search in MVP |
 | Content source | AI-assisted drafts, then **manual human review** before publish |
-| Content pipeline | Local/build-time scripts → reviewed files → seed into DB (no AI at runtime) |
+| Content pipeline | Local/build-time scripts → reviewed JSON files → validated at build (no AI at runtime) |
 | Languages | Bilingual EN + ID from day one |
 | Bilingual model | Parallel localized content + canonical (language-neutral) taxonomy |
 | Auth | Phase 3. Anonymous browse/search in Phase 1–2 |
-| Hosting | Vercel + managed Postgres |
+| Hosting | Vercel (static/SSG) |
 | Content scale (MVP) | ~10 books, ~50 readings, each in EN + ID |
 
 ## 6. Functional Requirements
@@ -79,7 +78,7 @@ Prioritized as MoSCoW.
 - FR-3 **Reading detail page**: passage/summary/reflection, context, source attribution, topic links, and a link to obtain the original book when available.
 - FR-4 **Browse by topic**: curated canonical taxonomy browsable per locale (situations, emotions, themes).
 - FR-5 **Locale switch**: user can switch EN/ID; the same reading is presented in the chosen language.
-- FR-6 **Content pipeline**: generate AI drafts, human review, schema-validated seed into DB.
+- FR-6 **Content pipeline**: generate AI drafts, human review, schema-validated JSON content.
 - FR-7 **Rights/provenance metadata**: every reading records rights status and generation/review provenance.
 
 ### Should have
@@ -108,7 +107,7 @@ Prioritized as MoSCoW.
 - **SEO/i18n**: correct `lang`, `hreflang`, localized titles/descriptions.
 - **Maintainability**: single repo, typed end-to-end, lint + typecheck + tests in CI.
 - **Observability**: Vercel analytics; optional Sentry for errors.
-- **Reliability**: seed is idempotent; content validated before deploy.
+- **Reliability**: content is validated on every build; invalid content fails the build.
 
 ## 8. User Stories & Acceptance Criteria
 
@@ -167,9 +166,8 @@ Routes (locale-prefixed):
 /[locale]/readings/[slug]    Reading detail
 /[locale]/library            Saved readings (auth, Phase 3)
 /[locale]/login              Sign in (Phase 3)
-/[locale]/about              About
-/[locale]/privacy            Privacy
-/[locale]/disclaimer         Mental-health disclaimer + resources
+/[locale]/about              About, plus #disclaimer (mental-health disclaimer + resources) and #privacy sections
+/[locale]/disclaimer         Redirects to /about#disclaimer
 ```
 
 Primary flow:
@@ -178,9 +176,11 @@ Secondary flow: `Home → Topics → Topic page → Reading detail`.
 
 Design direction: calm, low-distraction, generous whitespace, readable typography, single-column reading layout, no autoplay/ads.
 
+Visual design (implemented in Phase 1): soft sage ground, deep teal accent, a warm amber panel reserved for "why this may help", Newsreader (serif) for headings and reading text, Instrument Sans for UI. Tokens live in `app/globals.css`. Search results support a topic filter; a sort control is deferred until readings carry dates. Save/Note controls appear only in Phase 3.
+
 ## 10. Data Model & Schema
 
-Postgres via Prisma. Canonical entities are language-neutral; localized text lives in `*Translation` tables keyed by `locale`.
+Content is stored as JSON files (`content/topics.json`, `content/books.json`, `content/readings/<slug>.json`) and validated by the Zod schemas in `lib/validation/content.ts`. The entities below are the logical model; canonical entities are language-neutral and localized text lives under a `translations` object keyed by `locale`. Database-style fields (`id`, timestamps, join tables) are not stored; relations use slugs/keys (`bookSlug`, `topicKeys`). User tables (Phase 3) are the only part that would need real storage.
 
 ### Enums
 - `Locale` = `en | id`
@@ -237,11 +237,10 @@ Postgres via Prisma. Canonical entities are language-neutral; localized text liv
 - `id`, `userId`, `readingId`, `body`, `createdAt`, `updatedAt`
 
 ### ContentFileProvenance (pipeline audit, optional table or sidecar JSON)
-- Records source file, model, reviewer, timestamp, checksum for each seeded reading.
+- Records source file, model, reviewer, timestamp, checksum for each published reading.
 
-Indexes:
-- `Reading(slug)` unique; `ReadingTranslation(readingId, locale)` unique; `Topic(key)` unique.
-- GIN index on `ReadingTranslation` tsvector columns; `pg_trgm` GIN on searchable text.
+Uniqueness (enforced by the validator):
+- `Reading.slug`, `Book.slug`, and `Topic.key` are unique; references must resolve.
 - `ReadingTopic(topicId)`, `ReadingTopic(readingId)`.
 
 ## 11. Content Model & Bilingual Taxonomy
@@ -261,24 +260,21 @@ Layout:
 
 ```
 content/
-  books/<book-slug>/book.yaml
-  readings/<reading-slug>/en.md
-  readings/<reading-slug>/id.md
-  readings/<reading-slug>/meta.yaml
-  drafts/            # pipeline output awaiting review
-  published/         # reviewed, seedable content
+  topics.json
+  books.json
+  readings/<reading-slug>.json   # reviewed, published (EN + ID in one file)
+  drafts/                        # pipeline output awaiting review (not loaded by the app)
 scripts/
-  generate-drafts.ts # LLM drafts from book metadata + user-provided excerpt/notes
-  validate-content.ts # Zod schema + rights/length checks
-  seed.ts            # idempotent upsert into DB
+  generate-drafts.ts             # LLM drafts from book metadata + user-provided excerpt/notes (planned)
+lib/validation/content.ts        # Zod schemas, referential checks, coverage warnings
+`npm run validate:content`       # runs the content validation tests
 ```
 
 Workflow:
-1. Author adds `book.yaml` and (optionally) a short excerpt or bullet notes per reading.
+1. Author adds the book to `books.json` and (optionally) a short excerpt or bullet notes per reading.
 2. `generate-drafts.ts` calls an LLM (provider via env) to produce EN draft (`summary`, `reflection`, `whyRelevant`, `title`) and ID translation, plus suggested canonical topics. Output → `content/drafts/`.
-3. Human reviews/edits drafts, fixes topics, sets `rightsStatus` and `relevanceWeight`, moves to `content/published/`.
-4. `validate-content.ts` enforces schema, required locales, rights constraints, excerpt length caps.
-5. `seed.ts` upserts into Postgres; idempotent by `slug`; records provenance row.
+3. Human reviews/edits drafts, fixes topics, sets `rightsStatus` and `relevanceWeight`, moves the file to `content/readings/`.
+4. Validation enforces schema, required locales, topic/book references, and (planned) rights constraints and excerpt length caps. It runs in tests and when content is loaded at build, so invalid content fails the build.
 
 Guardrails:
 - Prompt instructs: no fabricated quotes, no long verbatim text, paraphrase original ideas, attribute clearly.
@@ -291,18 +287,17 @@ MVP = keyword/tag-based, deterministic, explainable (no embeddings).
 
 Layers:
 1. **Normalization**: lowercase, diacritic-fold, trim, collapse whitespace; strip stopwords per locale; cap query length.
-2. **Full-text**: Postgres `tsvector` per `ReadingTranslation`. EN uses `english` config. ID has no built-in Postgres config → use `simple` config plus manual Indonesian stopword handling, supplemented by `pg_trgm`.
-3. **Fuzzy**: `pg_trgm` similarity on title/summary to absorb typos and partial words.
+2. **Keyword match**: in-memory token matching over title/summary/reflection per locale, with per-locale stopword handling (EN and ID).
+3. **Fuzzy**: (planned) typo tolerance, e.g. a small prebuilt index such as MiniSearch, if the corpus outgrows plain matching.
 4. **Intent → taxonomy mapping**: a per-locale synonym dictionary maps common situation phrases (e.g. "putus cinta", "can't move on", "burnout") to canonical topic keys. This bridges free-text to tags without runtime AI.
 5. **Ranking** (documented, tunable):
-   `score = w_fts * ftsRank + w_trgm * trigramSim + w_topic * topicOverlap + w_editorial * relevanceWeight`
-   with weights in a config file; corpus is small (~50 readings) so in-app re-ranking is acceptable.
+   weighted sum of keyword match, topic overlap, and editorial `relevanceWeight`, with weights in `lib/config/search.ts`; corpus is small (~50 readings) so in-app ranking is acceptable.
 6. **Filters**: topic, reading type, book; sort by relevance or recency.
 7. **Fallback**: if FTS yields nothing, fall back to topic-overlap + trgm results, then to a curated "you might find comfort in" set.
 
 Relevance validation: curated query→expected-reading test set (see Section 17) to guard regressions.
 
-Future (Phase 4): `pgvector` embeddings over `ReadingTranslation` for semantic search; keep the same ranking interface.
+Future (Phase 4): embeddings (e.g. a prebuilt vector index, or pgvector if a database is introduced by then) for semantic search; keep the same ranking interface.
 
 ## 14. API Contracts
 
@@ -333,16 +328,16 @@ Errors: consistent shape `{ error: { code, message } }`; standard HTTP codes; se
 
 ## 16. Architecture & Tech Trade-offs
 
-- **Next.js full-stack**: one codebase, SSR/SSG for SEO and fast reading pages, API via route handlers. Trade-off: framework coupling, serverless DB connection limits (mitigate with pooled connections).
-- **Postgres + Prisma**: relational integrity for books/readings/topics; FTS + pg_trgm built in; pgvector upgrade path. Trade-off: heavier than SQLite, but Neon/Supabase free tier is fine.
-- **Localized tables vs single multilingual fields**: chose tables for clean indexing and fallback. Trade-off: more joins, more seed complexity — acceptable at MVP scale.
+- **Next.js full-stack**: one codebase, SSR/SSG for SEO and fast reading pages, API via route handlers. Trade-off: framework coupling, coupling to Next.js conventions.
+- **JSON files instead of a database**: the corpus is small (~50 readings), curated by hand, and changes only through review, so files give zero infra, git history as the audit trail, and static builds. Trade-offs: every content change needs a redeploy; no relational integrity beyond what the validator checks; no SQL full-text search; Phase 3 user data (bookmarks/notes) needs separate storage (localStorage or a small DB then). Revisit if the corpus grows past a few hundred readings or content needs non-developer editing.
+- **Per-locale translations nested in one record**: each reading file holds `en` and `id` side by side, so locale switch and fallback resolve the same entity. Trade-off: both locales are edited together — fine at MVP scale.
 - **No runtime AI**: deterministic, cheap, auditable; AI used only at authoring time.
 - **Keyword/tag search first**: explainable and sufficient for ~50 readings; semantic search deferred to Phase 4 behind the same interface.
 
 ## 17. Testing Strategy
 
 - **Unit (Vitest)**: ranking/scoring, query normalization, intent→topic mapping, locale fallback, Zod schemas.
-- **Integration**: route handlers against a test Postgres (ephemeral/CI container); seed idempotency tests.
+- **Integration**: route handlers against the real `content/` files; content validation tests.
 - **Content QA**: `validate-content.ts` in CI — schema, required locales, rights/excerpt length, broken book links.
 - **E2E (Playwright)**: home → search → reading detail; topic browse; locale switch; (Phase 3) sign-in → bookmark → note.
 - **Search relevance**: curated `query → expected reading slugs` fixture; assert expected items appear in top-N.
@@ -352,14 +347,14 @@ Errors: consistent shape `{ error: { code, message } }`; standard HTTP codes; se
 ## 18. Development Milestones
 
 ### Phase 1 — Foundation
-- Repo scaffolding (Next.js + TS + Tailwind), lint/format/CI, Prisma init, env config.
-- Finalize data model, taxonomy seed, page skeletons, design tokens.
-- Deliverable: app builds, `/en` and `/id` render placeholder pages, DB migrations run.
-- DoD: CI green (lint, typecheck, build); migrations apply on a fresh DB.
+- Repo scaffolding (Next.js + TS + Tailwind), lint/format/CI, env config.
+- Finalize content model, taxonomy, page skeletons, design tokens.
+- Deliverable: app builds, `/en` and `/id` render placeholder pages, content loads from JSON.
+- DoD: CI green (lint, typecheck, build); content validates on a fresh checkout.
 
 ### Phase 2 — Content & Discovery
-- Content pipeline (`generate-drafts`, `validate-content`, `seed`).
-- Author ~10 books / ~50 readings (EN+ID), reviewed and seeded.
+- Content pipeline (`generate-drafts` → human review → validated JSON in `content/`).
+- Author ~10 books / ~50 readings (EN+ID), reviewed and validated.
 - Search API + normalization + intent mapping + ranking; topic index & topic pages; reading detail page.
 - Deliverable: usable EN/ID search + browse + detail with real content.
 - DoD: functional requirements FR-1..FR-7 satisfied; search relevance fixtures pass; reading page meets perf budget.
@@ -370,7 +365,7 @@ Errors: consistent shape `{ error: { code, message } }`; standard HTTP codes; se
 - DoD: US-5 acceptance criteria pass; privacy/data-deletion path documented and tested.
 
 ### Phase 4 — Search Improvement
-- Evaluate keyword search against real queries; prototype pgvector semantic search behind the same ranking interface; ship only if measurably better.
+- Evaluate keyword search against real queries; prototype semantic search behind the same ranking interface; ship only if measurably better.
 - Deliverable: decision doc + optional semantic search.
 
 ### Phase 5 — Polish & Release
@@ -386,11 +381,10 @@ Errors: consistent shape `{ error: { code, message } }`; standard HTTP codes; se
 | Bilingual translation drift | UX | Canonical taxonomy; shared topics; review checklist; fallback notice |
 | Search relevance poor in ID | Core value | Intent→topic dictionary; trgm; curated relevance fixtures; Phase 4 semantic option |
 | Scope creep | Delay | Strict MVP non-goals; phase gates |
-| Serverless DB connection limits | Reliability | Connection pooling (Neon/Supabase pooler), Prisma config |
-| Postgres lacks ID FTS config | Search quality | `simple` config + manual stopwords + pg_trgm fallback |
+| Content outgrows JSON files | Scale | Revisit a database past a few hundred readings; data access stays behind `lib/data` |
 | Solo-dev bandwidth | Delivery | Small corpus, automated validation, minimal infra |
 
-Dependencies: LLM API access (authoring only), managed Postgres, Vercel.
+Dependencies: LLM API access (authoring only), Vercel.
 
 ## 20. Definition of Done (per feature)
 
@@ -400,11 +394,11 @@ MVP overall DoD: users can describe a situation in their own words (EN/ID), disc
 
 ## 21. Open Decisions (to confirm before build)
 
-1. **Auth provider**: email magic link (Auth.js/NextAuth + email provider) vs OAuth (Google) vs Supabase Auth. Recommendation: Auth.js magic link for low friction; Supabase Auth if using Supabase DB.
+1. **Auth provider**: email magic link (Auth.js/NextAuth + email provider) vs OAuth (Google) vs Supabase Auth. Recommendation: Auth.js magic link for low friction. Phase 3 will also need user storage (see Section 16).
 2. **Accessibility target**: WCAG 2.1 AA confirmed? Any stricter requirement?
 3. **Relevance metric for success**: define a numeric bar (e.g. expected reading in top-3 for ≥80% of curated queries).
 4. **LLM provider/model** for the authoring pipeline and the allowed spend.
-5. **DB host**: Neon vs Supabase (affects auth and pooling choice).
+5. ~~**DB host**: Neon vs Supabase.~~ Resolved: no database for the MVP; content is JSON files.
 6. **Analytics/privacy posture**: Vercel Analytics only, or none in MVP?
 7. **Verbatim excerpt policy**: max characters allowed for `fair_use_excerpt`.
 

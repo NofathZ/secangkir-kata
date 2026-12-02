@@ -1,52 +1,79 @@
 {
   "metadata": {
-    "title": "words-when",
+    "title": "Secangkir Kata",
     "description": "Temukan bacaan yang tepat untuk apa yang sedang kamu jalani."
   },
   "common": {
-    "siteName": "words-when",
-    "tagline": "Sebagian kata menemukan kita di waktu yang tepat."
+    "siteName": "Secangkir Kata",
+    "tagline": "Sebagian kata menemukan kita di waktu yang tepat.",
+    "skipToContent": "Langsung ke konten"
   },
   "nav": {
-    "home": "Beranda",
+    "label": "Utama",
     "topics": "Topik",
     "about": "Tentang"
   },
   "home": {
-    "heading": "Sebagian kata menemukan kita di waktu yang tepat.",
-    "subheading": "Ceritakan apa yang sedang kamu jalani, dan temukan bacaan yang menyapamu di sana.",
-    "searchPlaceholder": "mis. aku baru putus dan belum bisa move on",
+    "heading": "Apa yang sedang kamu lalui?",
+    "subheading": "Ceritakan dengan kata-katamu sendiri. Kami carikan beberapa bacaan dari buku yang mungkin membuatmu sedikit lebih tenang.",
+    "searchLabel": "Apa yang ada di pikiranmu?",
+    "searchPlaceholder": "Aku susah move on dari dia…",
     "searchButton": "Cari bacaan",
-    "featuredHeading": "Jelajahi lewat perasaanmu",
-    "seeAllTopics": "Lihat semua topik"
+    "searchHint": "Tulis dengan bahasamu sendiri",
+    "starters": {
+      "ex": "Aku susah move on dari dia",
+      "alone": "Aku merasa sendirian",
+      "work": "Gagal di pekerjaan"
+    },
+    "featuredHeading": "Atau mulai dari yang kamu rasakan",
+    "seeAllTopics": "Semua topik",
+    "beginHeading": "Bacaan untuk memulai",
+    "beginBody": "Bingung mulai dari mana? Ini salah satu yang lembut.",
+    "safetyNote": "Ini tempat untuk merenung, bukan pengganti bantuan profesional kesehatan mental. Jika kamu sedang dalam krisis, silakan",
+    "safetyLink": "cari bantuan terdekat"
   },
   "search": {
     "heading": "Bacaan untukmu",
+    "label": "Ceritakan apa yang sedang kamu jalani",
     "placeholder": "Ceritakan apa yang sedang kamu jalani",
     "button": "Cari",
-    "queryLabel": "Kamu mencari",
-    "resultsCount": "{count, plural, =0 {Belum ada bacaan} other {# bacaan}}",
+    "resultsHeading": "{count, plural, other {# bacaan yang mungkin membantu}}",
+    "filterLabel": "Saring berdasarkan topik",
+    "filterAll": "Semua",
     "emptyTitle": "Belum ada yang cocok",
     "emptyBody": "Coba ceritakan situasinya dengan cara lain, atau jelajahi topik.",
-    "browseTopics": "Jelajahi topik"
+    "browseTopics": "Jelajahi topik",
+    "notRight": "Belum pas? Coba ceritakan dengan cara lain, atau mulai dari sebuah perasaan."
   },
   "topics": {
-    "heading": "Topik",
-    "subheading": "Jelajahi bacaan berdasarkan situasi, emosi, dan tema.",
+    "heading": "Mulai dari yang kamu rasakan",
+    "subheading": "Pilih yang paling terdengar dekat. Kamu selalu boleh berganti pilihan.",
+    "back": "Semua topik",
     "readingsCount": "{count, plural, other {# bacaan}}",
+    "stillGrowing": "Masih bertumbuh · {count, plural, other {# bacaan}}",
     "types": {
-      "situation": "Berdasarkan situasi",
-      "emotion": "Berdasarkan perasaan",
-      "theme": "Berdasarkan tema",
-      "life_stage": "Berdasarkan fase hidup"
+      "situation": "Situasi",
+      "emotion": "Perasaan",
+      "theme": "Tema",
+      "life_stage": "Fase hidup"
     }
   },
   "reading": {
-    "whyRelevant": "Kenapa ini mungkin membantu",
-    "reflectionHeading": "Renungan",
-    "source": "Sumber",
-    "obtainBook": "Cari bukunya",
-    "topicsLabel": "Topik",
+    "whyRelevant": "Kenapa ini mungkin membantu sekarang",
+    "whyShort": "Kenapa ini mungkin membantu",
+    "ideaHeading": "Gagasannya",
+    "reflectionHeading": "Sebuah renungan",
+    "originalHeading": "Baca bukunya",
+    "originalMeta": "{title} oleh {author}, {year}",
+    "originalMetaNoYear": "{title} oleh {author}",
+    "rightsLine": "Hak cipta: {status}",
+    "obtainBook": "Dapatkan bukunya",
+    "readThis": "Baca ini",
+    "relatedHeading": "Kalau ini terasa dekat",
+    "shares": "Sama-sama tentang: {topics}",
+    "back": "Semua topik",
+    "note": "Tempat untuk merenung, bukan pengganti bantuan profesional kesehatan mental.",
+    "noteLink": "Baca catatan penting",
     "rights": {
       "public_domain": "Domain publik",
       "licensed": "Berlisensi",
@@ -54,20 +81,21 @@
       "original_interpretation": "Refleksi orisinal"
     }
   },
-  "disclaimer": {
-    "short": "Ini bacaan untuk merenung, bukan nasihat medis.",
-    "crisis": "Jika kamu dalam krisis, tolong hubungi orang yang kamu percaya atau layanan bantuan setempat.",
-    "linkLabel": "Bantuan & disclaimer"
+  "about": {
+    "title": "Mengapa ini ada",
+    "origin1": "Ini berawal dari proyek pribadi. Setelah patah hati pertama, membaca membuatku merasa dipeluk. Aku ingin memberi orang lain kehangatan dan keteguhan yang sama, supaya mereka bisa terus melangkah apa pun yang sedang dihadapi.",
+    "origin2": "Patah hati adalah awalnya, bukan batasnya. Kamu boleh datang dengan duka, keluarga yang sulit, kemunduran di tempat kerja, kesepian, atau sekadar minggu yang berat.",
+    "privacyHeading": "Privasimu",
+    "privacy1": "Kamu tidak perlu akun untuk membaca atau mencari.",
+    "privacy2": "Apa yang kamu ketik di kotak pencarian hanya dipakai untuk mencarikan bacaan untukmu.",
+    "cta": "Cari sesuatu untuk dibaca"
   },
   "disclaimerPage": {
-    "title": "Bantuan & disclaimer",
-    "intro": "words-when adalah tempat menemukan bacaan yang menyapamu di kondisimu sekarang. Ini bukan terapi, diagnosis, atau pengganti perawatan profesional.",
+    "title": "Bantuan & catatan penting",
+    "intro": "Secangkir Kata adalah tempat menemukan bacaan yang menyapamu di kondisimu sekarang. Ini bukan terapi, diagnosis, atau pengganti perawatan profesional.",
     "notTherapy": "Jika kamu sedang berjuang dengan kesehatan mentalmu, tolong hubungi profesional yang kompeten. Bacaan bisa menemanimu, tapi tidak bisa mengobatimu.",
     "crisisHeading": "Jika kamu dalam krisis",
-    "crisisBody": "Tolong hubungi layanan darurat setempat atau saluran bantuan krisis di daerahmu, atau sapa orang yang kamu percaya. Kamu tidak harus menanggung ini sendirian."
-  },
-  "localeSwitcher": {
-    "label": "Bahasa"
+    "crisisBody": "Hubungi Healing119 dari Kemenkes lewat 119 ekstensi 8 atau di healing119.id. Jika kamu dalam bahaya langsung, datangi IGD terdekat atau hubungi orang yang kamu percaya sekarang. Kamu tidak harus menanggung ini sendirian."
   },
   "notFound": {
     "title": "Halaman tidak ditemukan",
@@ -75,6 +103,8 @@
     "backHome": "Kembali ke beranda"
   },
   "footer": {
-    "tagline": "Sebagian kata menemukan kita di waktu yang tepat."
+    "label": "Footer",
+    "privacy": "Privasi",
+    "disclaimer": "Catatan penting"
   }
 }
