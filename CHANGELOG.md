@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-13
+
 ### Added
 
 - `CLAUDE.md` agent rules, this changelog, the bug register (`docs/BUGS.md`), a pull request template and `npm run clean:cache`.
