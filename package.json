@@ -1,6 +1,6 @@
 {
   "name": "secangkir-kata",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -10,7 +10,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "validate:content": "vitest run tests/unit/content.test.ts"
+    "validate:content": "vitest run tests/unit/content.test.ts",
+    "clean:cache": "rm -rf .next test-results playwright-report tsconfig.tsbuildinfo .eslintcache node_modules/.vite node_modules/.vitest node_modules/.cache"
   },
   "dependencies": {
     "next": "16.5.0",

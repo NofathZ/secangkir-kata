@@ -28,10 +28,11 @@ Run these from the repository root. Prefer `workdir` over `cd`.
 | Tests | `npm run test` |
 | Tests (watch) | `npm run test:watch` |
 | Validate content | `npm run validate:content` |
+| Clear caches | `npm run clean:cache` |
 
 Planned (Phase 2, not yet implemented): `npm run drafts:generate`.
 
-CI must pass lint, typecheck, test, and build before deploy.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, test and build on every PR into `staging` or `master`; all four must pass before deploy. `.github/workflows/security.yml` runs a secret scan (gitleaks) and Semgrep, both blocking, plus a warn-only `npm audit`, on PRs and weekly. Dependabot (`.github/dependabot.yml`) opens weekly npm and GitHub Actions update PRs against `staging`. The Node version lives in `.nvmrc`. Releases: a PR into `master` must bump the version (package.json and lockfile) and add a dated `CHANGELOG.md` section, or CI's "Release version" check fails; the merge is tagged `vX.Y.Z` with a GitHub Release by `.github/workflows/release.yml`. Check locally with `node scripts/release.ts check <base package.json>`.
 
 ## Conventions
 

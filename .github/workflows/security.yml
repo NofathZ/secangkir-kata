@@ -1,0 +1,68 @@
+name: Security
+
+# The secret scan and Semgrep block: a finding turns the check red. The
+# dependency audit is warn-only, because a new advisory can land on any PR
+# that did not cause it; Dependabot opens the fix. To make it blocking, remove
+# its `continue-on-error: true`.
+
+on:
+  push:
+    branches: [master, staging]
+  pull_request:
+    branches: [master, staging]
+  schedule:
+    - cron: '0 2 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  dependencies:
+    name: Dependency audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: npm audit (production dependencies, high and above)
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
+
+  secrets:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # The official gitleaks-action needs a paid licence on an organisation
+      # repo, so the pinned binary is downloaded and checked instead.
+      - name: Install gitleaks
+        run: |
+          curl -sSfL -o gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          echo "${GITLEAKS_SHA256}  gitleaks.tar.gz" | sha256sum --check
+          tar -xzf gitleaks.tar.gz gitleaks
+      - name: gitleaks (git history, values redacted)
+        run: ./gitleaks git . --redact --no-banner --verbose
+
+  sast:
+    name: Semgrep
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: semgrep/semgrep:1.184.0
+    steps:
+      - uses: actions/checkout@v7
+      - name: semgrep (app code, community rules, no telemetry)
+        run: >-
+          semgrep scan --metrics=off --error
+          --config p/typescript --config p/react --config p/nextjs --config p/owasp-top-ten
+          app components lib i18n proxy.ts

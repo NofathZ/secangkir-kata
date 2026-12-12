@@ -1,0 +1,32 @@
+version: 2
+
+# Dependabot names its branches `dependabot/...`, which cannot follow the
+# `<type>/<slug>` rule of CLAUDE.md rule 12; that is the one accepted
+# exception. Its PRs are based on `staging`, never on `master`.
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Jakarta
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: staging
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Asia/Jakarta
+    open-pull-requests-limit: 3
+    commit-message:
+      prefix: chore
+      include: scope
