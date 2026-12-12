@@ -18,7 +18,7 @@ Working notes for resuming. Product scope is in `PLAN.md`; architecture in `TECH
 - Page transition: a steam veil rises from the bottom and lifts away once the next page is ready (`components/PageTransition.tsx`). It is skipped for `prefers-reduced-motion`.
 - Safeguarding: `docs/SAFEGUARDING.md`; crisis note points to Healing119 (119 ext 8).
 - Tests: 12 passing. Search and content tests use `tests/unit/fixtures.ts` so they do not depend on published content.
-- CI: `.github/workflows/ci.yml` (lint, typecheck, test, build).
+- CI: `.github/workflows/ci.yml` (lint, typecheck, test, build as parallel jobs, on `master` and `staging`). Security: `.github/workflows/security.yml` (gitleaks and Semgrep blocking, `npm audit` warn-only; weekly too). Dependabot: `.github/dependabot.yml` (weekly, PRs against `staging`). Node version in `.nvmrc`. Release: CI "Release version" gate on PRs into `master` and `.github/workflows/release.yml` (tag + GitHub Release), rules in `scripts/release.ts`.
 - **Verified:** lint, typecheck, 12/12 tests, `npm run build` (16 static pages). The design and the transition were not checked visually by the assistant.
 
 ### Gotcha notes
