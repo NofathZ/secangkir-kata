@@ -14,6 +14,9 @@ Help people discover meaningful passages, ideas, and reflections from books base
 - [`TECHNICAL_DOCUMENTATION.md`](./TECHNICAL_DOCUMENTATION.md) — architecture, modules, data flow, deployment.
 - [`docs/CONTENT-GUIDELINES.md`](./docs/CONTENT-GUIDELINES.md) — how to write and review a reading.
 - [`AGENTS.md`](./AGENTS.md) — conventions and commands for contributors (and AI agents).
+- [`CLAUDE.md`](./CLAUDE.md) — architecture and workflow rules for AI agents.
+- [`CHANGELOG.md`](./CHANGELOG.md) — changes per release.
+- [`docs/BUGS.md`](./docs/BUGS.md) — bug register.
 
 ## Principles
 
@@ -24,7 +27,7 @@ Help people discover meaningful passages, ideas, and reflections from books base
 
 ## Planned stack
 
-Next.js (App Router) + TypeScript · JSON content files (Zod-validated) · in-memory keyword search · Tailwind CSS · next-intl (EN + ID) · Vercel.
+Next.js (App Router) + TypeScript · JSON content files (Zod-validated) · in-memory keyword search · Tailwind CSS · next-intl (Indonesian only for now) · Vercel.
 
 ## Getting started
 
@@ -32,7 +35,7 @@ Requires Node 20.9+ (CI uses Node 24).
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000 → redirects to /en
+npm run dev      # http://localhost:3000 → redirects to /id
 ```
 
 Content lives in `content/` as JSON and is validated when loaded through `lib/data`; there is no database. Environment variable names are listed in [`.env.example`](./.env.example).
@@ -45,6 +48,7 @@ Content lives in `content/` as JSON and is validated when loaded through `lib/da
 | Typecheck | `npm run typecheck` |
 | Tests | `npm run test` |
 | Validate content | `npm run validate:content` |
+| Clear caches | `npm run clean:cache` |
 
 ## Repository layout
 

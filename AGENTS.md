@@ -28,6 +28,7 @@ Run these from the repository root. Prefer `workdir` over `cd`.
 | Tests | `npm run test` |
 | Tests (watch) | `npm run test:watch` |
 | Validate content | `npm run validate:content` |
+| Clear caches | `npm run clean:cache` |
 
 Planned (Phase 2, not yet implemented): `npm run drafts:generate`.
 
